@@ -6,8 +6,8 @@ A Home Assistant theme for [Bubble Card](https://github.com/Clooos/Bubble-Card) 
 | --- | --- |
 | Theme | Ready to try |
 | Bubble Card module | Ready to try |
-| Dashboard with rooms and pop-ups | To do |
-| Hero card and its logic | To do |
+| Four tiles beside the hero, dashboard with rooms and pop-ups | To do |
+| Hero card | Ready to try, in [HA-Cranberry-cards](https://github.com/liamcamps/HA-Cranberry-cards) |
 
 ## Install
 

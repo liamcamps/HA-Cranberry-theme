@@ -35,6 +35,8 @@ Cranberry:
   input-fill-color: "var(--cranberry-sub)"
   app-header-background-color: "var(--primary-background-color)"
   app-header-text-color: "var(--primary-text-color)"
+  app-header-edit-background-color: "var(--card-background-color)"
+  app-header-edit-text-color: "var(--primary-text-color)"
   sidebar-background-color: "var(--card-background-color)"
   sidebar-text-color: "var(--primary-text-color)"
   sidebar-icon-color: "var(--secondary-text-color)"
