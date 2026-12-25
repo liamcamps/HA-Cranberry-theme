@@ -1,10 +1,50 @@
 # HA Cranberry theme
 
-A Home Assistant theme and dashboard in cranberry, bordeaux, quail, olive and canvas, built with Bubble Card and Lucide icons.
+A Home Assistant theme for [Bubble Card](https://github.com/Clooos/Bubble-Card) in cranberry, bordeaux, quail, olive and canvas. It has rounded corners and soft shadows, and it follows the light or dark setting of each device.
 
-Status: design phase. The theme and dashboard files are not here yet.
+| Part | Status |
+| --- | --- |
+| Theme | Ready to try |
+| Bubble Card module | Ready to try |
+| Dashboard with rooms and pop-ups | To do |
+| Hero card and its logic | To do |
 
-- `design/project/` holds the source of every design screen. The chosen design is the "Final design" page in `canvas.json` (the `Final*.dc.html` and `Phone.dc.html` files).
+## Install
+
+You need HACS and Bubble Card first.
+
+### 1. The theme
+
+1. In HACS, open the menu at the top right and choose **Custom repositories**.
+2. Add `https://github.com/liamcamps/HA-Cranberry-theme` with type **Theme**, then download it.
+3. Check that `configuration.yaml` has these lines, and restart Home Assistant if you had to add them:
+
+   ```yaml
+   frontend:
+     themes: !include_dir_merge_named themes
+   ```
+
+4. Open your profile (your name at the bottom left), choose **Cranberry** as the theme and set the mode to **Auto**.
+
+### 2. The Bubble Card module
+
+This gives active cards light text and the right icon colours. Without it, the text on a cranberry card is too dark in light mode.
+
+1. Install [Bubble Card Tools](https://github.com/Clooos/Bubble-Card-Tools), which stores modules.
+2. Edit any Bubble Card, open **Modules** and import the contents of `bubble-modules/cranberry.yaml`.
+3. Turn on **All cards** for the Cranberry module.
+
+### 3. Lucide icons
+
+Add `https://github.com/karlis-vagalis/hass-lucide-icons` in HACS as an **Integration**. Icons are then written as `lucide:sofa`.
+
+## Files
+
+- `themes/cranberry.yaml`: the theme
+- `bubble-modules/cranberry.yaml`: the Bubble Card module
+- `design/project/`: the source of every design screen. The chosen design is the "Final design" page in `canvas.json`.
+
+## Colours
 
 | Colour | Hex |
 | --- | --- |

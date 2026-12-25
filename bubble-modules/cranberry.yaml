@@ -1,0 +1,67 @@
+cranberry:
+  name: "Cranberry"
+  version: "1.0"
+  creator: "liamcamps"
+  description: "Readable text and icon colours on active cards, for the Cranberry theme."
+  is_global: true
+  code: |
+    /* A switch-type button that is on: solid cranberry with light text */
+    ${(() => {
+      const c = this.config;
+      const type = c.button_type || (c.entity ? 'switch' : 'name');
+      if (c.card_type !== 'button' || type !== 'switch') return '';
+      return `
+        .is-on .bubble-background {
+          background-color: var(--cranberry-accent) !important;
+          opacity: 1 !important;
+        }
+        .is-on .bubble-name-container { color: var(--cranberry-on-accent) !important; }
+        .is-on .bubble-icon-container { background-color: var(--cranberry-on-accent) !important; }
+        .is-on .bubble-main-icon { color: var(--cranberry-accent) !important; }
+        .is-on .bubble-sub-button {
+          background-color: rgba(245, 241, 232, 0.16) !important;
+          color: var(--cranberry-on-accent) !important;
+        }
+      `;
+    })()}
+    /* Other active cards: only the icon gets the colour */
+    ${(() => {
+      const c = this.config;
+      const slider = c.card_type === 'button' && c.button_type === 'slider';
+      const fills = {
+        climate: ['--cranberry-olive', '--cranberry-on-accent'],
+        cover: ['--cranberry-quail', '--cranberry-on-quail'],
+        'media-player': ['--cranberry-accent', '--cranberry-on-accent']
+      };
+      const f = slider ? fills['media-player'] : fills[c.card_type];
+      if (!f) return '';
+      return `
+        .is-on .bubble-icon-container { background-color: var(${f[0]}) !important; }
+        .is-on .bubble-main-icon { color: var(${f[1]}) !important; }
+        .bubble-color-background { background-color: transparent !important; }
+      `;
+    })()}
+    /* Dimmer fill, buttons, sensor icons and section titles */
+    .bubble-range-fill {
+      background-color: var(--cranberry-fill) !important;
+      opacity: 1 !important;
+    }
+    .bubble-media-button,
+    .bubble-cover-button {
+      background-color: var(--cranberry-sub) !important;
+      color: var(--primary-text-color) !important;
+    }
+    .bubble-media-button .bubble-media-button-icon,
+    .bubble-cover-button .bubble-cover-button-icon {
+      color: inherit !important;
+    }
+    .is-on .bubble-play-pause-button {
+      background-color: var(--cranberry-accent) !important;
+      color: var(--cranberry-on-accent) !important;
+    }
+    ${this.config.card_type === 'button' && this.config.button_type === 'state' ? `
+      .is-on .bubble-main-icon { color: var(--primary-text-color) !important; }
+    ` : ''}
+    ${this.config.card_type === 'separator' ? `
+      .bubble-container { box-shadow: none !important; }
+    ` : ''}
