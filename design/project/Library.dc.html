@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Card library</title>
+<script src="./support.js"></script>
+<script src="./icons.js"></script>
+<script src="./theme.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="{{ vars }}">
+<div style="width: 1220px; height: 1010px; box-sizing: border-box; padding: 40px; background: var(--bg); color: var(--tx); font-family: Roboto, sans-serif">
+<h1 style="margin: 0 0 28px; font-size: 32px; font-weight: 700">Card library</h1>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; align-items: start">
+<sc-for list="{{ cols }}" as="col" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<sc-for list="{{ col }}" as="g" hint-placeholder-count="5">
+<section style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 8px"><h2 style="margin: 0; font-size: 14px; font-weight: 600">{{ g.t }}</h2><span style="font-size: 12px; color: var(--mut)">{{ g.y }}</span></div>
+<sc-for list="{{ g.c }}" as="c" hint-placeholder-count="1"><dc-import name="Card" c="{{ c }}" hint-size="100%,56px"></dc-import></sc-for>
+</section>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"look": {"editor": "enum", "options": ["soft", "pill", "crisp"], "default": "soft"}, "mode": {"editor": "enum", "options": ["light", "dark"], "default": "light"}, "$preview": {"width": 1220, "height": 1010}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { vars: window.HATheme ? window.HATheme(this.props.look ?? 'soft', this.props.mode ?? 'light') : {},
+      cols: [[
+        { t: 'Light, on and off', y: 'button', c: [{ icon: 'CeilingLight', name: 'Ceiling light', state: 'On', on: true }, { icon: 'CeilingLight', name: 'Ceiling light', state: 'Off' }] },
+        { t: 'Dimmable light', y: 'button, slider', c: [{ icon: 'FloorLamp', name: 'Floor lamp', state: '60%', fill: 60, right: [{ icon: 'Power', label: 'Turn off' }] }] },
+        { t: 'Smart plug', y: 'button', c: [{ icon: 'PowerSocketEu', name: 'Coffee machine', state: 'On', on: true, right: [{ text: '840 W' }] }] },
+        { t: 'Room', y: 'button, opens pop-up', c: [{ icon: 'Sofa', name: 'Living room', state: '21.0° · 3 on', on: true }, { icon: 'Desk', name: 'Office', state: '19.0° · Off' }] },
+        { t: 'Scenes', y: 'sub-buttons', c: [{ bottom: [{ icon: 'Movie', text: 'Movie' }, { icon: 'Coffee', text: 'Morning' }, { icon: 'Moon', text: 'Night' }] }] },
+        { t: 'Section title', y: 'separator', c: [{ kind: 'sep', icon: 'Lightbulb', name: 'Lights' }] },
+        { t: 'Bottom navigation', y: 'sub-buttons, footer', c: [{ tall: true, bottom: [{ icon: 'Lightbulb', text: 'Lights' }, { icon: 'Thermostat', text: 'Climate' }, { icon: 'Music', text: 'Media' }, { icon: 'Flash', text: 'Energy' }] }] }
+      ], [
+        { t: 'Heating', y: 'climate', c: [{ icon: 'Fire', tone: 'olive', name: 'Radiator', state: 'Heating to 21.0°', right: [{ icon: 'Minus', label: 'Lower' }, { text: '21.0°', label: 'Target temperature' }, { icon: 'Plus', label: 'Raise' }] }] },
+        { t: 'Heating with modes', y: 'climate, bottom row', c: [{ icon: 'Fire', tone: 'olive', name: 'Thermostat', state: 'Now 20.5°', right: [{ icon: 'Minus', label: 'Lower' }, { text: '21.0°', label: 'Target temperature' }, { icon: 'Plus', label: 'Raise' }], bottom: [{ icon: 'Fire', text: 'Heat', tone: 'olive' }, { icon: 'Leaf', text: 'Eco' }, { icon: 'Power', text: 'Off' }] }] },
+        { t: 'Blinds', y: 'cover', c: [{ icon: 'Blinds', tone: 'quail', name: 'Blinds', state: 'Open · 70%', right: [{ icon: 'ArrowUp', label: 'Open' }, { icon: 'Stop', label: 'Stop' }, { icon: 'ArrowDown', label: 'Close' }] }] },
+        { t: 'Music', y: 'media-player', c: [{ icon: 'Music', tone: 'cran', name: 'Song title', state: 'Artist', right: [{ icon: 'SkipPrevious', label: 'Previous' }, { icon: 'Pause', label: 'Pause', tone: 'cran' }, { icon: 'SkipNext', label: 'Next' }, { icon: 'VolumeHigh', label: 'Volume' }] }] },
+        { t: 'TV', y: 'media-player, bottom row', c: [{ icon: 'Television', tone: 'cran', name: 'TV', state: 'Playing', right: [{ icon: 'VolumeHigh', label: 'Volume' }, { icon: 'Power', label: 'Turn off' }], bottom: [{ text: 'Source', icon: 'ChevronDown' }, { icon: 'Play', text: 'Resume' }] }] },
+        { t: 'Choose an option', y: 'select', c: [{ icon: 'Moon', name: 'House mode', state: 'Evening', right: [{ icon: 'ChevronDown', label: 'Show options' }] }] }
+      ], [
+        { t: 'Who is home', y: 'sub-buttons', c: [{ bottom: [{ icon: 'Account', text: 'Person 1 · Home', tone: 'cran' }, { icon: 'Account', text: 'Person 2 · Away' }] }] },
+        { t: 'Weather', y: 'button, bottom row', c: [{ icon: 'Cloud', tone: 'quail', name: 'Partly cloudy', state: 'Outside 7 °C', bottom: [{ icon: 'Rain', text: '20%' }, { icon: 'Droplet', text: '81%' }, { icon: 'Wind', text: '14 km/h' }] }] },
+        { t: 'Calendar', y: 'calendar', c: [{ events: [{ day: '4', month: 'Jan', name: 'Example event', time: '10:00', tone: 'cran' }, { day: '6', month: 'Jan', name: 'Paper collection', time: 'All day', tone: 'olive' }, { day: '9', month: 'Jan', name: 'Example event', time: '19:30', tone: 'quail' }] }] },
+        { t: 'Energy', y: 'button, bottom row', c: [{ icon: 'Flash', tone: 'olive', name: 'Energy', state: 'Using 420 W now', bottom: [{ icon: 'Flash', text: '6.2 kWh' }, { icon: 'Gas', text: '2.1 m³' }] }] },
+        { t: 'Sensor', y: 'button, state', c: [{ icon: 'Droplet', tone: 'quail', name: 'Bathroom humidity', state: '58%' }] }
+      ]]
+    };
+  }
+}
+</script>
+</body>
+</html>

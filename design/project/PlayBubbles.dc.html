@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bubbles</title>
+<script src="./support.js"></script>
+<script src="./icons.js"></script>
+<script src="./theme.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+svg .o{transform-box:fill-box;transform-origin:center}
+svg .t{transform-box:fill-box;transform-origin:top center}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes rise{0%{transform:translateY(0) scale(.7);opacity:.9}100%{transform:translateY(-46px) scale(1.5);opacity:0}}
+@keyframes ajar{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.72)}}
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="{{ vars }}">
+<div style="width: 390px; height: 372px; box-sizing: border-box; padding: 16px; background: var(--bg); font-family: Roboto, sans-serif">
+<section style="position: relative; overflow: hidden; width: 358px; height: 340px; border-radius: 24px; box-shadow: var(--sh); background: var(--card); color: var(--tx)">
+<button style="border: 0; font-family: Roboto, sans-serif; font-weight: 600; position: absolute; left: 24px; top: 44px; width: 204px; height: 204px; padding: 0; border-radius: 50%; background: var(--acc); color: #F5F1E8; box-shadow: var(--sh); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; animation: bob 5s ease-in-out 0s infinite"><span aria-hidden="true" style="position: absolute; left: 18%; top: 13%; width: 34px; height: 15px; border-radius: 50%; background: rgba(245,241,232,.35); transform: rotate(-38deg)"></span><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; "><path d="M0 0M10 21H2 M0 0M10 3H7a2 2 0 0 0-2 2v16 M0 0M14 12h.01 M0 0M19 21V5a2 2 0 0 0-1.675-1.974l-6.163-1.013A1 1 0 0 0 10 3v18a1 1 0 0 0 1.124.992z M0 0M22 21h-3"></path></svg><span style="font-size: 25px; line-height: 28px; font-weight: 700">Back door<br>is open</span><span style="font-size: 14px; font-weight: 500">12 minutes</span></button><button style="border: 0; font-family: Roboto, sans-serif; font-weight: 600; position: absolute; left: 229px; top: 22px; width: 120px; height: 120px; padding: 0; border-radius: 50%; background: var(--olive); color: #F5F1E8; box-shadow: var(--sh); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; animation: bob 4.2s ease-in-out 0.6s infinite"><span aria-hidden="true" style="position: absolute; left: 18%; top: 13%; width: 20px; height: 9px; border-radius: 50%; background: rgba(245,241,232,.35); transform: rotate(-38deg)"></span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; "><path d="M0 0M3 6h3 M0 0M17 6h.01 M5 2h14a2 2 0 0 1 2 2v16a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-16a2 2 0 0 1 2 -2z M7 13a5 5 0 1 0 10 0a5 5 0 1 0 -10 0 M0 0M12 18a2.5 2.5 0 0 0 0-5 2.5 2.5 0 0 1 0-5"></path></svg><span style="font-size: 14px; line-height: 17px">Washing<br>done</span></button><button style="border: 0; font-family: Roboto, sans-serif; font-weight: 600; position: absolute; left: 231px; top: 156px; width: 108px; height: 108px; padding: 0; border-radius: 50%; background: var(--quail); color: #1A0A07; box-shadow: var(--sh); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; animation: bob 4.6s ease-in-out 1.2s infinite"><span aria-hidden="true" style="position: absolute; left: 18%; top: 13%; width: 18px; height: 8px; border-radius: 50%; background: rgba(245,241,232,.35); transform: rotate(-38deg)"></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; "><path d="M0 0M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5 M0 0M9 18h6 M0 0M10 22h4"></path></svg><span style="font-size: 14px">4 lights on</span></button><button style="border: 0; font-family: Roboto, sans-serif; font-weight: 600; position: absolute; left: 158px; top: 244px; width: 84px; height: 84px; padding: 0; border-radius: 50%; background: var(--sub); color: var(--tx); box-shadow: var(--sh); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; animation: bob 3.8s ease-in-out 0.3s infinite"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; "><path d="M10 2L14 2 M12 14L15 11 M4 14a8 8 0 1 0 16 0a8 8 0 1 0 -16 0"></path></svg><span style="font-size: 13px">35 min</span></button><button style="border: 0; font-family: Roboto, sans-serif; font-weight: 600; position: absolute; left: 30px; top: 254px; width: 64px; height: 64px; padding: 0; border-radius: 50%; background: var(--sub); color: var(--tx); box-shadow: var(--sh); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; animation: bob 4.4s ease-in-out 0.9s infinite"><span style="font-size: 15px">7 °C</span></button><svg viewBox="0 0 358 340" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><g fill="none" stroke="#7D8689" stroke-width="2"><circle class="o" style="animation: rise 5s ease-out infinite" cx="128" cy="296" r="9"></circle><circle class="o" style="animation: rise 6s ease-out 2s infinite" cx="256" cy="308" r="7"></circle><circle class="o" style="animation: rise 5.500s ease-out 3s infinite" cx="22" cy="246" r="6"></circle></g></svg>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"look": {"editor": "enum", "options": ["soft", "pill", "crisp"], "default": "soft"}, "mode": {"editor": "enum", "options": ["light", "dark"], "default": "light"}, "$preview": {"width": 390, "height": 372}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { vars: window.HATheme ? window.HATheme(this.props.look ?? 'soft', this.props.mode ?? 'light') : {}, };
+  }
+}
+</script>
+</body>
+</html>

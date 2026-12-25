@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Little train</title>
+<script src="./support.js"></script>
+<script src="./icons.js"></script>
+<script src="./theme.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+svg .o{transform-box:fill-box;transform-origin:center}
+svg .t{transform-box:fill-box;transform-origin:top center}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes rise{0%{transform:translateY(0) scale(.7);opacity:.9}100%{transform:translateY(-46px) scale(1.5);opacity:0}}
+@keyframes ajar{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.72)}}
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="{{ vars }}">
+<div style="width: 390px; height: 372px; box-sizing: border-box; padding: 16px; background: var(--bg); font-family: Roboto, sans-serif">
+<section style="position: relative; overflow: hidden; width: 358px; height: 340px; border-radius: 24px; box-shadow: var(--sh); background: var(--card); color: var(--tx)">
+<svg viewBox="0 0 358 340" aria-hidden="true" style="position: absolute; inset: 0">
+<path d="M0 232Q70 176 150 214T358 186V340H0Z" fill="#7D8689" opacity=".38"></path><path d="M0 300H358V340H0Z" fill="#6A5E27"></path><path d="M0 299H358" stroke="#28100C" stroke-width="4"></path>
+<g fill="#7D8689"><circle class="o" style="animation: rise 3s ease-out infinite" cx="318" cy="194" r="10"></circle><circle class="o" style="animation: rise 3s ease-out 1s infinite" cx="312" cy="188" r="8"></circle><circle class="o" style="animation: rise 3s ease-out 2s infinite" cx="322" cy="186" r="9"></circle></g>
+<g style="animation: bob 1.8s ease-in-out infinite"><path d="M76 274h10M164 274h10M250 274h8" stroke="#28100C" stroke-width="5"></path>
+<rect x="8" y="250" width="68" height="32" rx="6" fill="#51471B"></rect><rect x="86" y="250" width="78" height="32" rx="6" fill="#7D8689"></rect><rect x="174" y="250" width="76" height="32" rx="6" fill="#8A3237"></rect>
+<rect x="20" y="206" width="44" height="46" rx="6" fill="#E3DDCF"></rect><g transform="translate(26 212) scale(1.3333333333333333)" fill="none" stroke="#28100C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0M3 6h3 M0 0M17 6h.01 M5 2h14a2 2 0 0 1 2 2v16a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-16a2 2 0 0 1 2 -2z M7 13a5 5 0 1 0 10 0a5 5 0 1 0 -10 0 M0 0M12 18a2.5 2.5 0 0 0 0-5 2.5 2.5 0 0 1 0-5"></path></g>
+<circle cx="125" cy="228" r="25" fill="#E3DDCF"></circle><g transform="translate(109 212) scale(1.3333333333333333)" fill="none" stroke="#28100C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2L14 2 M12 14L15 11 M4 14a8 8 0 1 0 16 0a8 8 0 1 0 -16 0"></path></g>
+<circle cx="212" cy="214" r="36" fill="#F2E3BF" style="animation: glow 2.200s ease-in-out infinite"></circle><g transform="translate(186 192) scale(2.1666666666666665)" fill="none" stroke="#591E21" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5 M0 0M9 18h6 M0 0M10 22h4"></path></g>
+<path d="M258 206h34v76h-34Z" fill="#591E21"></path><rect x="252" y="198" width="46" height="10" rx="4" fill="#28100C"></rect><rect x="265" y="216" width="20" height="20" rx="3" fill="#F2E3BF"></rect><path d="M290 236h44q14 0 14 14v32h-58Z" fill="#591E21"></path><path d="M310 236v-22h-4v-8h24v8h-4v22Z" fill="#28100C"></path><circle cx="342" cy="252" r="6" fill="#F2E3BF"></circle></g>
+<g class="o" style="animation: spin 3s linear infinite"><circle cx="26" cy="286" r="11" fill="#28100C" stroke="#7D8689" stroke-width="3"></circle><path d="M18 286H34M26 278V294" stroke="#7D8689" stroke-width="2.500"></path></g><g class="o" style="animation: spin 3s linear infinite"><circle cx="58" cy="286" r="11" fill="#28100C" stroke="#7D8689" stroke-width="3"></circle><path d="M50 286H66M58 278V294" stroke="#7D8689" stroke-width="2.500"></path></g><g class="o" style="animation: spin 3s linear infinite"><circle cx="106" cy="286" r="11" fill="#28100C" stroke="#7D8689" stroke-width="3"></circle><path d="M98 286H114M106 278V294" stroke="#7D8689" stroke-width="2.500"></path></g><g class="o" style="animation: spin 3s linear infinite"><circle cx="144" cy="286" r="11" fill="#28100C" stroke="#7D8689" stroke-width="3"></circle><path d="M136 286H152M144 278V294" stroke="#7D8689" stroke-width="2.500"></path></g><g class="o" style="animation: spin 3s linear infinite"><circle cx="194" cy="286" r="11" fill="#28100C" stroke="#7D8689" stroke-width="3"></circle><path d="M186 286H202M194 278V294" stroke="#7D8689" stroke-width="2.500"></path></g><g class="o" style="animation: spin 3s linear infinite"><circle cx="230" cy="286" r="11" fill="#28100C" stroke="#7D8689" stroke-width="3"></circle><path d="M222 286H238M230 278V294" stroke="#7D8689" stroke-width="2.500"></path></g><g class="o" style="animation: spin 3s linear infinite"><circle cx="278" cy="282" r="15" fill="#28100C" stroke="#7D8689" stroke-width="3"></circle><path d="M266 282H290M278 270V294" stroke="#7D8689" stroke-width="2.500"></path></g><g class="o" style="animation: spin 3s linear infinite"><circle cx="326" cy="286" r="11" fill="#28100C" stroke="#7D8689" stroke-width="3"></circle><path d="M318 286H334M326 278V294" stroke="#7D8689" stroke-width="2.500"></path></g></svg>
+<div style="position: absolute; left: 22px; right: 22px; top: 22px"><h1 style="margin: 0; font-size: 30px; line-height: 34px; font-weight: 700">4 lights are on</h1><p style="margin: 4px 0 14px; font-size: 14px; line-height: 20px">Living room and kitchen</p><button style="border: 0; font-family: Roboto, sans-serif; font-weight: 600; height: 44px; padding: 0 20px; border-radius: 22px; background: var(--acc); color: #F5F1E8; font-size: 14px">Turn all off</button></div>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"look": {"editor": "enum", "options": ["soft", "pill", "crisp"], "default": "soft"}, "mode": {"editor": "enum", "options": ["light", "dark"], "default": "light"}, "$preview": {"width": 390, "height": 372}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { vars: window.HATheme ? window.HATheme(this.props.look ?? 'soft', this.props.mode ?? 'light') : {}, };
+  }
+}
+</script>
+</body>
+</html>

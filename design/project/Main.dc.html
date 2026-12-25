@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phone home page</title>
+<script src="./support.js"></script>
+<script src="./icons.js"></script>
+<script src="./theme.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="{{ vars }}">
+<div style="width: 390px; height: {{ height }}; box-sizing: border-box; padding: 28px 16px 16px; background: var(--bg); color: var(--tx); font-family: Roboto, sans-serif; display: flex; flex-direction: column; gap: var(--gap)">
+<sc-if value="{{ noHero }}" hint-placeholder-val="{{ true }}"><h1 style="margin: 0 8px 4px; font-size: 28px; line-height: 34px; font-weight: 700">Welcome home</h1></sc-if>
+<sc-if value="{{ hero }}" hint-placeholder-val="{{ false }}"><dc-import name="Hero" state="{{ hero }}" embedded="yes" hint-size="100%,290px"></dc-import></sc-if>
+<sc-for list="{{ top }}" as="c" hint-placeholder-count="3"><dc-import name="Card" c="{{ c }}" hint-size="100%,56px"></dc-import></sc-for>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap)">
+<sc-for list="{{ rooms }}" as="c" hint-placeholder-count="8"><dc-import name="Card" c="{{ c }}" hint-size="100%,56px"></dc-import></sc-for>
+</div>
+<sc-for list="{{ low }}" as="c" hint-placeholder-count="4"><dc-import name="Card" c="{{ c }}" hint-size="100%,56px"></dc-import></sc-for>
+<nav aria-label="Dashboard" style="margin-top: auto"><dc-import name="Card" c="{{ foot }}" hint-size="100%,60px"></dc-import></nav>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"hero":{"editor":null},"look":{"editor":"enum","options":["soft","pill","crisp"],"default":"soft"},"mode":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":1060}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      vars: window.HATheme ? window.HATheme(this.props.look ?? 'soft', this.props.mode ?? 'light') : {},
+      hero: this.props.hero || '', noHero: !this.props.hero, height: this.props.hero ? '1322px' : '1060px',
+      top: [
+        { bottom: [{ icon: 'Account', text: 'Person 1 · Home', tone: 'cran' }, { icon: 'Account', text: 'Person 2 · Away' }] },
+        { icon: 'Cloud', tone: 'quail', name: 'Partly cloudy', state: 'Outside 7 °C', bottom: [{ icon: 'Rain', text: '20%' }, { icon: 'Droplet', text: '81%' }, { icon: 'Wind', text: '14 km/h' }] },
+        { kind: 'sep', icon: 'Home', name: 'Rooms' }
+      ],
+      rooms: [
+        { icon: 'Sofa', name: 'Living room', state: '21.0° · 3 on', on: true },
+        { icon: 'SilverwareForkKnife', name: 'Kitchen', state: '20.5° · 1 on', on: true },
+        { icon: 'TableChair', name: 'Dining room', state: '20.5° · Off' },
+        { icon: 'Desk', name: 'Office', state: '19.0° · Off' },
+        { icon: 'Bed', name: 'Bedroom', state: '17.5° · Off' },
+        { icon: 'Shower', name: 'Bathroom', state: '21.5° · Off' },
+        { icon: 'PackageVariantClosed', name: 'Storage', state: 'Off' },
+        { icon: 'Attic', name: 'Attic', state: '16.0° · Off' }
+      ],
+      low: [
+        { kind: 'sep', icon: 'Sun', name: 'Right now' },
+        { bottom: [{ icon: 'Movie', text: 'Movie' }, { icon: 'Coffee', text: 'Morning' }, { icon: 'Moon', text: 'Night' }] },
+        { icon: 'Music', tone: 'cran', name: 'Song title', state: 'Artist · Living room', right: [{ icon: 'SkipPrevious', label: 'Previous' }, { icon: 'Pause', label: 'Pause', tone: 'cran' }, { icon: 'SkipNext', label: 'Next' }] },
+        { icon: 'Thermostat', tone: 'olive', name: 'Heating', state: 'Heating to 21.0°', right: [{ icon: 'Minus', label: 'Lower' }, { text: '21.0°', label: 'Target temperature' }, { icon: 'Plus', label: 'Raise' }] },
+        { events: [{ day: '4', month: 'Jan', name: 'Example event', time: '10:00', tone: 'cran' }, { day: '6', month: 'Jan', name: 'Paper collection', time: 'All day', tone: 'olive' }] }
+      ],
+      foot: { tall: true, bottom: [{ icon: 'Lightbulb', text: 'Lights' }, { icon: 'Thermostat', text: 'Climate' }, { icon: 'Music', text: 'Media' }, { icon: 'Flash', text: 'Energy' }] }
+    };
+  }
+}
+</script>
+</body>
+</html>

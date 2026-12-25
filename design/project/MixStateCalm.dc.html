@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>All good</title>
+<script src="./support.js"></script>
+<script src="./icons.js"></script>
+<script src="./theme.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+svg .o{transform-box:fill-box;transform-origin:center}
+svg .t{transform-box:fill-box;transform-origin:top center}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes rise{0%{transform:translateY(0) scale(.7);opacity:.9}100%{transform:translateY(-46px) scale(1.5);opacity:0}}
+@keyframes ajar{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.72)}}
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="{{ own }}">
+<section aria-label="Needs attention" style="height: 216px; display: flex; gap: 12px"><div style="position: relative; overflow: hidden; flex: 2.2 1 0; min-width: 0; box-sizing: border-box; padding: 24px; border-radius: 24px; box-shadow: var(--sh); background: var(--card); color: var(--tx); display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start"><svg width="236" height="236" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; right: 14px; top: -10px; opacity: 0.2"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0 M0 0m16 9-5.5 5.5L8 12"></path></svg><div style="position: relative"><h2 style="margin: 0; font-size: 40px; line-height: 1.14; font-weight: 700; letter-spacing: -.01em">All good at home</h2><p style="margin: 4px 0 14px; font-size: 17px; line-height: 1.35">Doors closed, lights off, nothing waiting</p></div></div><div style="position: relative; overflow: hidden; flex: 1 1 0; min-width: 0; box-sizing: border-box; padding: 24px; border-radius: 24px; box-shadow: var(--sh); background: var(--card); color: var(--tx); display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start"><svg width="82" height="82" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; right: 14px; top: 13px; opacity: 0.28"><path d="M0 0M12 2v2 M0 0m4.93 4.93 1.41 1.41 M0 0M20 12h2 M0 0m19.07 4.93-1.41 1.41 M0 0M15.947 12.65a4 4 0 0 0-5.925-4.128 M0 0M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6"></path></svg><div style="position: relative"><h2 style="margin: 0; font-size: 20px; line-height: 1.14; font-weight: 700; letter-spacing: -.01em">7 °C</h2><p style="margin: 4px 0 14px; font-size: 15px; line-height: 1.35">Partly cloudy</p></div></div><div style="position: relative; overflow: hidden; flex: 1 1 0; min-width: 0; box-sizing: border-box; padding: 24px; border-radius: 24px; box-shadow: var(--sh); background: var(--card); color: var(--tx); display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start"><svg width="82" height="82" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; right: 14px; top: 13px; opacity: 0.28"><path d="M0 0M8 2v3 M0 0M16 2v3 M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2z M0 0M3 9h18"></path></svg><div style="position: relative"><h2 style="margin: 0; font-size: 20px; line-height: 1.14; font-weight: 700; letter-spacing: -.01em">10:00</h2><p style="margin: 4px 0 14px; font-size: 15px; line-height: 1.35">Example event</p></div></div></section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"look": {"editor": "enum", "options": ["soft", "pill", "crisp"], "default": "soft"}, "mode": {"editor": "enum", "options": ["light", "dark"], "default": "light"}, "$preview": {"width": 1280, "height": 280}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const frame = this.props.embedded ? {} : Object.assign({}, window.HATheme ? window.HATheme('soft', this.props.mode ?? 'light') : {}, { background: 'var(--bg)', padding: '32px', boxSizing: 'border-box' });
+    return { own: Object.assign({ fontFamily: 'Roboto, sans-serif' }, frame) };
+  }
+}
+</script>
+</body>
+</html>

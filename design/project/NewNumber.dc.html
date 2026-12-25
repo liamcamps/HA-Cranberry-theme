@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hero, number</title>
+<script src="./support.js"></script>
+<script src="./icons.js"></script>
+<script src="./theme.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+svg .o{transform-box:fill-box;transform-origin:center}
+svg .t{transform-box:fill-box;transform-origin:top center}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes rise{0%{transform:translateY(0) scale(.7);opacity:.9}100%{transform:translateY(-46px) scale(1.5);opacity:0}}
+@keyframes ajar{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.72)}}
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="{{ own }}">
+<section style="overflow: hidden; height: 216px; box-sizing: border-box; border-radius: 24px; box-shadow: var(--sh); background: var(--card); color: var(--tx); display: flex">
+<div style="position: relative; overflow: hidden; flex: 0 0 290px; background: var(--acc); color: #F5F1E8"><span aria-hidden="true" style="position: absolute; left: 22px; top: -62px; font-size: 330px; line-height: 1; font-weight: 700; letter-spacing: -.05em; color: #E3DDCF">3</span><p style="position: absolute; right: 22px; bottom: 22px; margin: 0; font-size: 17px; line-height: 22px; font-weight: 600; text-align: right">things<br>to do</p></div>
+<div style="flex: 1; min-width: 0; padding: 8px 24px 8px 32px; box-sizing: border-box; display: flex; flex-direction: column"><div style="flex: 1.35 1 0; min-height: 0; display: flex; align-items: center; gap: 20px; "><div style="flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 16px"><h2 style="margin: 0; font-size: 30px; line-height: 1.2; font-weight: 700; white-space: nowrap">Back door is open</h2><p style="margin: 0; font-size: 17px; color: var(--mut); white-space: nowrap">12 minutes</p></div><button style="border: 0; font-family: Roboto, sans-serif; font-weight: 600; flex: none; height: 44px; padding: 0 20px; border-radius: 14px; background: var(--acc); color: #F5F1E8; font-size: 15px; white-space: nowrap">Remind me later</button></div><div style="flex: 1 1 0; min-height: 0; display: flex; align-items: center; gap: 20px; border-top: 1px solid var(--line)"><div style="flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 16px"><h2 style="margin: 0; font-size: 19px; line-height: 1.2; font-weight: 700; white-space: nowrap">Washing machine is done</h2><p style="margin: 0; font-size: 15px; color: var(--mut); white-space: nowrap">Finished at 18:20</p></div><button style="border: 0; font-family: Roboto, sans-serif; font-weight: 600; position: relative; flex: none; height: 44px; padding: 0 18px; border-radius: 14px; background: var(--sub); color: var(--tx); font-size: 15px; white-space: nowrap">Emptied</button></div><div style="flex: 1 1 0; min-height: 0; display: flex; align-items: center; gap: 20px; border-top: 1px solid var(--line)"><div style="flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 16px"><h2 style="margin: 0; font-size: 19px; line-height: 1.2; font-weight: 700; white-space: nowrap">4 lights are on</h2><p style="margin: 0; font-size: 15px; color: var(--mut); white-space: nowrap">Living room, kitchen</p></div><button style="border: 0; font-family: Roboto, sans-serif; font-weight: 600; position: relative; flex: none; height: 44px; padding: 0 18px; border-radius: 14px; background: var(--sub); color: var(--tx); font-size: 15px; white-space: nowrap">Turn all off</button></div></div></section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"look": {"editor": "enum", "options": ["soft", "pill", "crisp"], "default": "soft"}, "mode": {"editor": "enum", "options": ["light", "dark"], "default": "light"}, "$preview": {"width": 1280, "height": 280}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const frame = this.props.embedded ? {} : Object.assign({}, window.HATheme ? window.HATheme('soft', this.props.mode ?? 'light') : {}, { background: 'var(--bg)', padding: '32px', boxSizing: 'border-box' });
+    return { own: Object.assign({ fontFamily: 'Roboto, sans-serif' }, frame) };
+  }
+}
+</script>
+</body>
+</html>

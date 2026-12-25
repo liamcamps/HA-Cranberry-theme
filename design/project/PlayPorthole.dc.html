@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Porthole</title>
+<script src="./support.js"></script>
+<script src="./icons.js"></script>
+<script src="./theme.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+svg .o{transform-box:fill-box;transform-origin:center}
+svg .t{transform-box:fill-box;transform-origin:top center}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes rise{0%{transform:translateY(0) scale(.7);opacity:.9}100%{transform:translateY(-46px) scale(1.5);opacity:0}}
+@keyframes ajar{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.72)}}
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="{{ vars }}">
+<div style="width: 390px; height: 372px; box-sizing: border-box; padding: 16px; background: var(--bg); font-family: Roboto, sans-serif">
+<section style="position: relative; overflow: hidden; width: 358px; height: 340px; border-radius: 24px; box-shadow: var(--sh); background: var(--olive); color: #F5F1E8">
+<svg viewBox="0 0 358 340" aria-hidden="true" style="position: absolute; inset: 0">
+<defs><clipPath id="drum"><circle cx="306" cy="238" r="108"></circle></clipPath></defs>
+<circle cx="306" cy="238" r="132" fill="#7D8689"></circle><circle cx="306" cy="238" r="116" fill="#E3DDCF"></circle><circle cx="306" cy="238" r="108" fill="#28100C"></circle>
+<g clip-path="url(#drum)">
+<g class="o" style="animation: spin 14s linear infinite"><circle cx="306" cy="238" r="108" fill="#28100C"></circle><g fill="#4A2320"><circle cx="306" cy="146" r="5"></circle><circle cx="306" cy="330" r="5"></circle><circle cx="214" cy="238" r="5"></circle><circle cx="398" cy="238" r="5"></circle><circle cx="241" cy="173" r="5"></circle><circle cx="371" cy="303" r="5"></circle><circle cx="241" cy="303" r="5"></circle><circle cx="371" cy="173" r="5"></circle></g>
+<path d="M236 196l20-14q10 10 22 2l20 16-11 14-8-5v34h-34v-32l-6 4Z" fill="#E3DDCF"></path>
+<path d="M322 168h24v38q0 8 7 11l14 7q9 6 4 15-5 7-15 4l-24-11q-10-5-10-17Z" fill="#8A3237"></path><path d="M322 168h24v9h-24Z" fill="#F5F1E8"></path>
+<path d="M252 268h52l5 46h-21l-10-26-10 26h-21Z" fill="#7D8689"></path><circle cx="342" cy="284" r="20" fill="#6A5E27"></circle></g>
+<path d="M190 268q19-12 38 0t38 0 38 0 38 0 38 0V350H190Z" fill="#7D8689" opacity=".45"></path></g>
+<g fill="none" stroke="#E3DDCF" stroke-width="2.5"><circle class="o" style="animation: rise 4s ease-out infinite" cx="232" cy="120" r="7"></circle><circle class="o" style="animation: rise 5s ease-out 1.5s infinite" cx="292" cy="92" r="10"></circle><circle class="o" style="animation: rise 4.5s ease-out 3s infinite" cx="332" cy="84" r="6"></circle></g>
+<path d="M232 196q18-38 56-48" fill="none" stroke="#F5F1E8" stroke-width="7" stroke-linecap="round" opacity=".55"></path></svg>
+<div style="position: absolute; left: 22px; top: 22px; bottom: 22px; display: flex; flex-direction: column; align-items: flex-start">
+<h1 style="margin: 0; font-size: 30px; line-height: 33px; font-weight: 700">Washing<br>machine<br>is done</h1>
+<p style="margin: 6px 0 12px; font-size: 14px; line-height: 20px">Finished at 18:20</p>
+<button style="border: 0; font-family: Roboto, sans-serif; font-weight: 600; height: 44px; padding: 0 20px; border-radius: 22px; background: #F5F1E8; color: #28100C; font-size: 14px">Emptied</button>
+<div style="margin-top: auto; display: flex; gap: 8px"><button aria-label="Back door open" style="border: 0; font-family: Roboto, sans-serif; font-weight: 600; width: 44px; height: 44px; padding: 0; border-radius: 50%; background: #28100C; color: #F5F1E8; display: flex; align-items: center; justify-content: center"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; "><path d="M0 0M10 21H2 M0 0M10 3H7a2 2 0 0 0-2 2v16 M0 0M14 12h.01 M0 0M19 21V5a2 2 0 0 0-1.675-1.974l-6.163-1.013A1 1 0 0 0 10 3v18a1 1 0 0 0 1.124.992z M0 0M22 21h-3"></path></svg></button><button aria-label="4 lights on" style="border: 0; font-family: Roboto, sans-serif; font-weight: 600; width: 44px; height: 44px; padding: 0; border-radius: 50%; background: #28100C; color: #F5F1E8; display: flex; align-items: center; justify-content: center"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; "><path d="M0 0M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5 M0 0M9 18h6 M0 0M10 22h4"></path></svg></button><button aria-label="Dishes, 35 minutes left" style="border: 0; font-family: Roboto, sans-serif; font-weight: 600; width: 44px; height: 44px; padding: 0; border-radius: 50%; background: #28100C; color: #F5F1E8; display: flex; align-items: center; justify-content: center"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; "><path d="M10 2L14 2 M12 14L15 11 M4 14a8 8 0 1 0 16 0a8 8 0 1 0 -16 0"></path></svg></button></div>
+</div>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"look": {"editor": "enum", "options": ["soft", "pill", "crisp"], "default": "soft"}, "mode": {"editor": "enum", "options": ["light", "dark"], "default": "light"}, "$preview": {"width": 390, "height": 372}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { vars: window.HATheme ? window.HATheme(this.props.look ?? 'soft', this.props.mode ?? 'light') : {}, };
+  }
+}
+</script>
+</body>
+</html>

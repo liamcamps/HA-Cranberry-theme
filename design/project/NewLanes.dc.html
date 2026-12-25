@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hero, now next later</title>
+<script src="./support.js"></script>
+<script src="./icons.js"></script>
+<script src="./theme.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+svg .o{transform-box:fill-box;transform-origin:center}
+svg .t{transform-box:fill-box;transform-origin:top center}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes rise{0%{transform:translateY(0) scale(.7);opacity:.9}100%{transform:translateY(-46px) scale(1.5);opacity:0}}
+@keyframes ajar{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.72)}}
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="{{ own }}">
+<section style="position: relative; overflow: hidden; height: 216px; box-sizing: border-box; border-radius: 24px; box-shadow: var(--sh); padding: 22px 32px 20px; background: var(--card); color: var(--tx); display: flex; gap: 40px">
+<svg aria-hidden="true" width="1152" height="6" viewBox="0 0 1152 6" preserveAspectRatio="none" style="position: absolute; left: 32px; right: 32px; top: 34px; width: calc(100% - 64px)"><path d="M0 3H810" stroke="var(--line)" stroke-width="3"></path><path d="M810 3H1152" stroke="var(--line)" stroke-width="3" stroke-dasharray="3 9"></path></svg>
+<div style="flex: 1.15 1 0; min-width: 0; display: flex; flex-direction: column"><div style="position: relative; height: 30px; display: flex; align-items: center; gap: 12px"><span style="flex: none; width: 22px; height: 22px; box-sizing: border-box; border-radius: 50%; background: var(--acc); border: 0"></span><span style="padding-right: 14px; background: var(--card); font-size: 16px; font-weight: 700">Now</span></div><div style="margin-top: 14px"><h1 style="margin: 0; font-size: 36px; line-height: 1.12; font-weight: 700; letter-spacing: -.01em">Back door is open</h1><p style="margin: 4px 0 14px; font-size: 16px; line-height: 22px; color: var(--mut)">For 12 minutes, 7 °C outside</p><button style="border: 0; font-family: Roboto, sans-serif; font-weight: 600; flex: none; height: 44px; padding: 0 20px; border-radius: 14px; background: var(--acc); color: #F5F1E8; font-size: 15px; white-space: nowrap">Remind me later</button></div></div>
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column"><div style="position: relative; height: 30px; display: flex; align-items: center; gap: 12px"><span style="flex: none; width: 22px; height: 22px; box-sizing: border-box; border-radius: 50%; background: var(--olive); border: 0"></span><span style="padding-right: 14px; background: var(--card); font-size: 16px; font-weight: 700">Next</span></div><div style="margin-top: 14px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; align-items: center; gap: 12px; min-height: 52px"><div style="flex: 1; min-width: 0"><h2 style="margin: 0; font-size: 18px; line-height: 22px; font-weight: 700">Washing done</h2><p style="margin: 0; font-size: 14px; line-height: 18px; color: var(--mut)">Finished at 18:20</p></div><button style="border: 0; font-family: Roboto, sans-serif; font-weight: 600; position: relative; flex: none; height: 44px; padding: 0 18px; border-radius: 14px; background: var(--sub); color: var(--tx); font-size: 15px; white-space: nowrap">Emptied</button></div><div style="display: flex; align-items: center; gap: 12px; min-height: 52px"><div style="flex: 1; min-width: 0"><h2 style="margin: 0; font-size: 18px; line-height: 22px; font-weight: 700">4 lights on</h2><p style="margin: 0; font-size: 14px; line-height: 18px; color: var(--mut)">Living room, kitchen</p></div><button style="border: 0; font-family: Roboto, sans-serif; font-weight: 600; position: relative; flex: none; height: 44px; padding: 0 18px; border-radius: 14px; background: var(--sub); color: var(--tx); font-size: 15px; white-space: nowrap">Turn all off</button></div></div></div>
+<div style="flex: .9 1 0; min-width: 0; display: flex; flex-direction: column"><div style="position: relative; height: 30px; display: flex; align-items: center; gap: 12px"><span style="flex: none; width: 22px; height: 22px; box-sizing: border-box; border-radius: 50%; background: var(--card); border: 3px solid var(--quail)"></span><span style="padding-right: 14px; background: var(--card); font-size: 16px; font-weight: 700">Later</span></div><div style="margin-top: 14px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; align-items: center; gap: 12px; min-height: 52px"><div style="flex: 1; min-width: 0"><h2 style="margin: 0; font-size: 18px; line-height: 22px; font-weight: 700">Dishwasher ready</h2><p style="margin: 0; font-size: 14px; line-height: 18px; color: var(--mut)">Today at 19:17</p></div></div><div style="display: flex; align-items: center; gap: 12px; min-height: 52px"><div style="flex: 1; min-width: 0"><h2 style="margin: 0; font-size: 18px; line-height: 22px; font-weight: 700">Paper collection</h2><p style="margin: 0; font-size: 14px; line-height: 18px; color: var(--mut)">6 January</p></div></div></div></div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"look": {"editor": "enum", "options": ["soft", "pill", "crisp"], "default": "soft"}, "mode": {"editor": "enum", "options": ["light", "dark"], "default": "light"}, "$preview": {"width": 1280, "height": 280}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const frame = this.props.embedded ? {} : Object.assign({}, window.HATheme ? window.HATheme('soft', this.props.mode ?? 'light') : {}, { background: 'var(--bg)', padding: '32px', boxSizing: 'border-box' });
+    return { own: Object.assign({ fontFamily: 'Roboto, sans-serif' }, frame) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moving mosaic</title>
+<script src="./support.js"></script>
+<script src="./icons.js"></script>
+<script src="./theme.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+svg .o{transform-box:fill-box;transform-origin:center}
+svg .t{transform-box:fill-box;transform-origin:top center}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes rise{0%{transform:translateY(0) scale(.7);opacity:.9}100%{transform:translateY(-46px) scale(1.5);opacity:0}}
+@keyframes ajar{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.72)}}
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="{{ vars }}">
+<div style="width: 390px; height: 372px; box-sizing: border-box; padding: 16px; background: var(--bg); font-family: Roboto, sans-serif">
+<section style="width: 358px; height: 340px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 8px"><button style="border: 0; font-family: Roboto, sans-serif; font-weight: 600; position: relative; overflow: hidden; grid-area: 1 / 1 / 3 / 3; padding: 0; border-radius: 24px; background: var(--acc); color: #F5F1E8; box-shadow: var(--sh); text-align: left"><svg viewBox="0 0 236 224" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="M118 20L10 224H-20V260H200L190 134Z" fill="#F2E3BF" opacity=".16"></path><g transform="translate(16 -6) scale(1 .88)"><rect x="112" y="18" width="88" height="126" rx="4" fill="#28100C"></rect><rect x="118" y="24" width="76" height="120" fill="#F2E3BF"></rect><circle cx="172" cy="52" r="11" fill="#7D8689"></circle><path d="M118 118q20-16 40-4t36-6v36h-76Z" fill="#6A5E27"></path><g style="transform-origin: 194px 84px; animation: ajar 4s ease-in-out infinite"><path d="M194 24L146 34V154L194 144Z" fill="#7D8689"></path><circle cx="154" cy="96" r="4" fill="#28100C"></circle></g></g></svg><span style="position: absolute; left: 18px; bottom: 16px; font-size: 25px; line-height: 28px; font-weight: 700">Back door<br>is open<span style="display: block; margin-top: 4px; font-size: 14px; line-height: 18px; font-weight: 500">For 12 minutes</span></span></button><button style="border: 0; font-family: Roboto, sans-serif; font-weight: 600; position: relative; overflow: hidden; grid-area: 1 / 3 / 2 / 4; padding: 0; border-radius: 20px; background: var(--olive); color: #F5F1E8; box-shadow: var(--sh); text-align: left"><svg viewBox="0 0 114 108" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"><circle cx="57" cy="42" r="31" fill="#7D8689"></circle><circle cx="57" cy="42" r="24" fill="#28100C"></circle><g class="o" style="animation: spin 5s linear infinite"><circle cx="57" cy="42" r="24" fill="none"></circle><path d="M57 42m-18 0a18 18 0 0 1 18-18q-6 14 4 20t15 8a18 18 0 0 1-37-10Z" fill="#E3DDCF"></path><circle cx="66" cy="32" r="5" fill="#8A3237"></circle></g></svg><span style="position: absolute; left: 12px; right: 8px; bottom: 10px; font-size: 13px; line-height: 16px">Washing done</span></button><button style="border: 0; font-family: Roboto, sans-serif; font-weight: 600; position: relative; overflow: hidden; grid-area: 2 / 3 / 3 / 4; padding: 0; border-radius: 20px; background: #E3DDCF; color: #28100C; box-shadow: var(--sh); text-align: left"><svg viewBox="0 0 114 108" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"><circle cx="57" cy="38" r="17" fill="#6A5E27"></circle><path d="M50 53h14v7q0 4-4 4h-6q-4 0-4-4Z" fill="#28100C"></path><g stroke="#591E21" stroke-width="5" stroke-linecap="round" style="animation: glow 2s ease-in-out infinite"><path d="M57 14V6" transform="rotate(0 57 38)"></path><path d="M57 14V6" transform="rotate(45 57 38)"></path><path d="M57 14V6" transform="rotate(90 57 38)"></path><path d="M57 14V6" transform="rotate(135 57 38)"></path><path d="M57 14V6" transform="rotate(180 57 38)"></path><path d="M57 14V6" transform="rotate(225 57 38)"></path><path d="M57 14V6" transform="rotate(270 57 38)"></path><path d="M57 14V6" transform="rotate(315 57 38)"></path></g></svg><span style="position: absolute; left: 12px; right: 8px; bottom: 10px; font-size: 13px; line-height: 16px">4 lights on</span></button><button style="border: 0; font-family: Roboto, sans-serif; font-weight: 600; position: relative; overflow: hidden; grid-area: 3 / 1 / 4 / 2; padding: 0; border-radius: 20px; background: var(--quail); color: #1A0A07; box-shadow: var(--sh); text-align: left"><svg viewBox="0 0 114 108" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"><circle cx="57" cy="42" r="30" fill="#E3DDCF"></circle><path d="M57 42V12A30 30 0 1 1 28 50Z" fill="#591E21"></path><circle cx="57" cy="42" r="17" fill="#F5F1E8"></circle></svg><span style="position: absolute; left: 12px; right: 8px; bottom: 10px; font-size: 13px; line-height: 16px">Dishes 35 min</span></button><button style="border: 0; font-family: Roboto, sans-serif; font-weight: 600; position: relative; overflow: hidden; grid-area: 3 / 2 / 4 / 3; padding: 0; border-radius: 20px; background: var(--card); color: var(--tx); box-shadow: var(--sh); text-align: left"><svg viewBox="0 0 114 108" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"><rect x="32" y="14" width="50" height="54" rx="4" fill="#7D8689"></rect><path d="M37 19h18v20H37ZM59 19h18v20H59ZM37 43h18v20H37ZM59 43h18v20H59Z" fill="#E3DDCF"></path></svg><span style="position: absolute; left: 12px; right: 8px; bottom: 10px; font-size: 13px; line-height: 16px">Windows shut</span></button><button style="border: 0; font-family: Roboto, sans-serif; font-weight: 600; position: relative; overflow: hidden; grid-area: 3 / 3 / 4 / 4; padding: 0; border-radius: 20px; background: var(--card); color: var(--tx); box-shadow: var(--sh); text-align: left"><svg viewBox="0 0 114 108" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"><circle cx="70" cy="30" r="17" fill="#8A3237"></circle><path style="animation: bob 5s ease-in-out infinite" d="M34 66a13 13 0 0 1 1-26 17 17 0 0 1 32-3 14 14 0 0 1 9 29Z" fill="#7D8689"></path></svg><span style="position: absolute; left: 12px; right: 8px; bottom: 10px; font-size: 13px; line-height: 16px">7 °C</span></button></section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"look": {"editor": "enum", "options": ["soft", "pill", "crisp"], "default": "soft"}, "mode": {"editor": "enum", "options": ["light", "dark"], "default": "light"}, "$preview": {"width": 390, "height": 372}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { vars: window.HATheme ? window.HATheme(this.props.look ?? 'soft', this.props.mode ?? 'light') : {}, };
+  }
+}
+</script>
+</body>
+</html>

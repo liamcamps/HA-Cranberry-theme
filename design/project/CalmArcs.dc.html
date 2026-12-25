@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hero, arcs</title>
+<script src="./support.js"></script>
+<script src="./icons.js"></script>
+<script src="./theme.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+svg .o{transform-box:fill-box;transform-origin:center}
+svg .t{transform-box:fill-box;transform-origin:top center}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes rise{0%{transform:translateY(0) scale(.7);opacity:.9}100%{transform:translateY(-46px) scale(1.5);opacity:0}}
+@keyframes ajar{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.72)}}
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="{{ own }}">
+<section style="position: relative; overflow: hidden; height: 216px; border-radius: 24px; box-shadow: var(--sh); background: var(--acc); color: #F5F1E8">
+<svg viewBox="0 0 640 216" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" style="position: absolute; right: 0; top: 0; height: 100%; width: 640px">
+<circle cx="474" cy="216" r="300" fill="#F5F1E8" opacity=".045"></circle><circle cx="474" cy="216" r="244" fill="#F5F1E8" opacity=".055"></circle>
+<circle cx="474" cy="216" r="192" fill="#7D8689"></circle><circle cx="474" cy="216" r="146" fill="#51471B"></circle><circle cx="474" cy="216" r="102" fill="#E3DDCF"></circle>
+<g fill="none" stroke="#591E21" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(438 134) scale(3)"><path d="M0 0M10 21H2 M0 0M10 3H7a2 2 0 0 0-2 2v16 M0 0M14 12h.01 M0 0M19 21V5a2 2 0 0 0-1.675-1.974l-6.163-1.013A1 1 0 0 0 10 3v18a1 1 0 0 0 1.124.992z M0 0M22 21h-3"></path></g></svg>
+<div style="position: relative; height: 100%; box-sizing: border-box; padding: 28px 32px 24px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start">
+<div><h1 style="margin: 0; font-size: 44px; line-height: 1.12; font-weight: 700; letter-spacing: -.01em">Back door is open</h1><p style="margin: 6px 0 0; font-size: 18px; line-height: 26px">For 12 minutes, 7 °C outside</p></div>
+<div style="display: flex; align-items: center; gap: 28px"><button style="border: 0; font-family: Roboto, sans-serif; font-weight: 600; flex: none; height: 44px; padding: 0 20px; border-radius: 14px; background: #F5F1E8; color: #28100C; font-size: 15px; white-space: nowrap">Remind me later</button><button style="border: 0; font-family: Roboto, sans-serif; font-weight: 600; flex: none; height: 44px; padding: 0; background: none; color: inherit; font-size: 15px; display: flex; align-items: center; gap: 8px; white-space: nowrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; "><path d="M0 0M3 6h3 M0 0M17 6h.01 M5 2h14a2 2 0 0 1 2 2v16a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-16a2 2 0 0 1 2 -2z M7 13a5 5 0 1 0 10 0a5 5 0 1 0 -10 0 M0 0M12 18a2.5 2.5 0 0 0 0-5 2.5 2.5 0 0 1 0-5"></path></svg>Washing done</button><button style="border: 0; font-family: Roboto, sans-serif; font-weight: 600; flex: none; height: 44px; padding: 0; background: none; color: inherit; font-size: 15px; display: flex; align-items: center; gap: 8px; white-space: nowrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; "><path d="M0 0M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5 M0 0M9 18h6 M0 0M10 22h4"></path></svg>4 lights on</button><button style="border: 0; font-family: Roboto, sans-serif; font-weight: 600; flex: none; height: 44px; padding: 0; background: none; color: inherit; font-size: 15px; display: flex; align-items: center; gap: 8px; white-space: nowrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; "><path d="M10 2L14 2 M12 14L15 11 M4 14a8 8 0 1 0 16 0a8 8 0 1 0 -16 0"></path></svg>Dishes 35 min</button></div>
+</div></section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"look": {"editor": "enum", "options": ["soft", "pill", "crisp"], "default": "soft"}, "mode": {"editor": "enum", "options": ["light", "dark"], "default": "light"}, "$preview": {"width": 1280, "height": 280}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const frame = this.props.embedded ? {} : Object.assign({}, window.HATheme ? window.HATheme('soft', this.props.mode ?? 'light') : {}, { background: 'var(--bg)', padding: '32px', boxSizing: 'border-box' });
+    return { own: Object.assign({ fontFamily: 'Roboto, sans-serif' }, frame) };
+  }
+}
+</script>
+</body>
+</html>

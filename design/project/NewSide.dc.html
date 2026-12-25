@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hero, side column</title>
+<script src="./support.js"></script>
+<script src="./icons.js"></script>
+<script src="./theme.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+svg .o{transform-box:fill-box;transform-origin:center}
+svg .t{transform-box:fill-box;transform-origin:top center}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes rise{0%{transform:translateY(0) scale(.7);opacity:.9}100%{transform:translateY(-46px) scale(1.5);opacity:0}}
+@keyframes ajar{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.72)}}
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="{{ own }}">
+<section style="position: relative; overflow: hidden; height: 744px; box-sizing: border-box; padding: 32px 28px; border-radius: 24px; box-shadow: var(--sh); background: var(--acc); color: #F5F1E8">
+<svg viewBox="0 0 340 250" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 230px"><path d="M0 92C70 30 130 40 190 84S300 120 340 70V250H0Z" fill="#7D8689"></path><path d="M0 150C60 96 120 104 180 142S290 176 340 126V250H0Z" fill="#6A5E27"></path><path d="M0 206C80 158 140 168 200 196S300 214 340 184V250H0Z" fill="#28100C"></path></svg>
+<div style="position: relative"><p style="margin: 0 0 26px; font-size: 16px; line-height: 22px">Friday 25 December</p><h1 style="margin: 0; font-size: 50px; line-height: 1.06; font-weight: 700; letter-spacing: -.02em">Back<br>door is<br>open</h1><p style="margin: 14px 0 20px; font-size: 17px; line-height: 24px">For 12 minutes, 7 °C outside</p><button style="border: 0; font-family: Roboto, sans-serif; font-weight: 600; flex: none; height: 44px; padding: 0 20px; border-radius: 14px; background: #F5F1E8; color: #28100C; font-size: 15px; white-space: nowrap">Remind me later</button>
+<div style="margin-top: 30px"><button style="border: 0; font-family: Roboto, sans-serif; font-weight: 600; width: 100%; min-height: 58px; padding: 0; background: none; color: inherit; border-top: 1px solid rgba(245,241,232,.22); display: flex; align-items: center; gap: 14px; text-align: left"><span style="flex: none; width: 12px; height: 12px; border-radius: 50%; background: #C9BE84"></span><span style="flex: 1"><span style="display: block; font-size: 17px; line-height: 22px">Washing done</span><span style="display: block; font-size: 14px; line-height: 18px; font-weight: 400">Finished at 18:20</span></span></button><button style="border: 0; font-family: Roboto, sans-serif; font-weight: 600; width: 100%; min-height: 58px; padding: 0; background: none; color: inherit; border-top: 1px solid rgba(245,241,232,.22); display: flex; align-items: center; gap: 14px; text-align: left"><span style="flex: none; width: 12px; height: 12px; border-radius: 50%; background: #A9B0B2"></span><span style="flex: 1"><span style="display: block; font-size: 17px; line-height: 22px">4 lights on</span><span style="display: block; font-size: 14px; line-height: 18px; font-weight: 400">Living room, kitchen</span></span></button><button style="border: 0; font-family: Roboto, sans-serif; font-weight: 600; width: 100%; min-height: 58px; padding: 0; background: none; color: inherit; border-top: 1px solid rgba(245,241,232,.22); display: flex; align-items: center; gap: 14px; text-align: left"><span style="flex: none; width: 12px; height: 12px; border-radius: 50%; background: #E3DDCF"></span><span style="flex: 1"><span style="display: block; font-size: 17px; line-height: 22px">Dishwasher</span><span style="display: block; font-size: 14px; line-height: 18px; font-weight: 400">Ready at 19:17</span></span></button></div></div></section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"look": {"editor": "enum", "options": ["soft", "pill", "crisp"], "default": "soft"}, "mode": {"editor": "enum", "options": ["light", "dark"], "default": "light"}, "$preview": {"width": 404, "height": 808}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const frame = this.props.embedded ? {} : Object.assign({}, window.HATheme ? window.HATheme('soft', this.props.mode ?? 'light') : {}, { background: 'var(--bg)', padding: '32px', boxSizing: 'border-box' });
+    return { own: Object.assign({ fontFamily: 'Roboto, sans-serif' }, frame) };
+  }
+}
+</script>
+</body>
+</html>

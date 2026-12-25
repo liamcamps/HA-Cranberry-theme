@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phone home page</title>
+<script src="./support.js"></script>
+<script src="./icons.js"></script>
+<script src="./theme.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+svg .o{transform-box:fill-box;transform-origin:center}
+svg .t{transform-box:fill-box;transform-origin:top center}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes rise{0%{transform:translateY(0) scale(.7);opacity:.9}100%{transform:translateY(-46px) scale(1.5);opacity:0}}
+@keyframes ajar{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.72)}}
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="{{ vars }}">
+<div style="position: relative; width: 390px; box-sizing: border-box; padding: 20px 16px 16px; background: var(--bg); color: var(--tx); font-family: Roboto, sans-serif; {{ box }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<dc-import name="Glass" scheme="{{ scheme }}" mode="{{ mode }}" phone="yes" embedded="yes" hint-size="100%,290px"></dc-import>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 122px 122px; gap: 12px"><div style="position: relative; overflow: hidden; min-width: 0; min-height: 0; height: 100%; box-sizing: border-box; border-radius: 28px; padding: 18px 20px; background: var(--tq); color: var(--tx); box-shadow: var(--sh)"><div style="display: flex; flex-direction: column; justify-content: space-between; height: 100%"><div style="display: flex; justify-content: space-between; align-items: flex-start"><span style="font-size: 44px; line-height: 44px; font-weight: 600; letter-spacing: -.02em">7°</span><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; "><path d="M0 0M12 2v2 M0 0m4.93 4.93 1.41 1.41 M0 0M20 12h2 M0 0m19.07 4.93-1.41 1.41 M0 0M15.947 12.65a4 4 0 0 0-5.925-4.128 M0 0M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6"></path></svg></div><span style="font-size: 15px; line-height: 20px; font-weight: 500">Partly cloudy</span></div></div><div style="position: relative; overflow: hidden; min-width: 0; min-height: 0; height: 100%; box-sizing: border-box; border-radius: 28px; padding: 18px 20px; background: var(--card); color: var(--tx); box-shadow: var(--sh)"><div style="display: flex; flex-direction: column; justify-content: space-between; height: 100%"><div style="display: flex"><span style="flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--ha); color: var(--hf); display: flex; align-items: center; justify-content: center; "><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; "><path d="M0 0M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2 M8 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"></path></svg></span><span style="flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--sub); color: var(--tx); display: flex; align-items: center; justify-content: center; margin-left: -10px; box-shadow: 0 0 0 4px var(--card)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; "><path d="M0 0M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2 M8 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"></path></svg></span></div><span style="font-size: 15px; line-height: 20px; font-weight: 500">Person 1 is home</span></div></div><div style="position: relative; overflow: hidden; min-width: 0; min-height: 0; height: 100%; box-sizing: border-box; border-radius: 28px; padding: 18px 20px; background: var(--tc); color: var(--tx); box-shadow: var(--sh)"><div style="display: flex; flex-direction: column; justify-content: space-between; height: 100%"><div style="display: flex; justify-content: space-between; align-items: flex-start"><span style="font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -.02em">420 W</span><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; "><path d="M0 0M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"></path></svg></div><span style="font-size: 15px; line-height: 20px; font-weight: 500">6.2 kWh today</span></div></div><div style="position: relative; overflow: hidden; min-width: 0; min-height: 0; height: 100%; box-sizing: border-box; border-radius: 28px; padding: 18px 20px 14px; background: var(--to); color: var(--tx); box-shadow: var(--sh)"><div style="display: flex; flex-direction: column; justify-content: space-between; height: 100%"><div style="display: flex; justify-content: space-between; align-items: flex-start"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; "><path d="M0 0M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19 M15 16a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M3 19a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"></path></svg><button aria-label="Pause" style="border: 0; font-family: Roboto, sans-serif; font-weight: 600; width: 46px; height: 46px; margin: -4px -6px 0 0; padding: 0; border-radius: 50%; background: var(--mb); color: #F5F1E8; display: flex; align-items: center; justify-content: center"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; "><path d="M15 3h3a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-16a1 1 0 0 1 1 -1z M6 3h3a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-16a1 1 0 0 1 1 -1z"></path></svg></button></div><span style="font-size: 15px; line-height: 20px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Song title<span style="display: block; font-weight: 400">Artist</span></span></div></div></div>
+<dc-import name="Card" c="{{ sRooms }}" hint-size="100%,56px"></dc-import><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"><sc-for list="{{ rooms }}" as="c" hint-placeholder-count="8"><dc-import name="Card" c="{{ c }}" hint-size="100%,56px"></dc-import></sc-for></div>
+<div style="display: flex; flex-direction: column; gap: 12px"><sc-for list="{{ now }}" as="c" hint-placeholder-count="5"><dc-import name="Card" c="{{ c }}" hint-size="100%,56px"></dc-import></sc-for></div>
+<div style="display: flex; flex-direction: column; gap: 12px"><dc-import name="Card" c="{{ sScenes }}" hint-size="100%,56px"></dc-import><dc-import name="Card" c="{{ scenes }}" hint-size="100%,56px"></dc-import><dc-import name="Card" c="{{ cal }}" hint-size="100%,56px"></dc-import></div>
+</div>
+<nav aria-label="Dashboard" style="position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 16px 16px; background: linear-gradient(to top, var(--bg) 62%, transparent)"><dc-import name="Card" c="{{ foot }}" hint-size="100%,56px"></dc-import></nav>
+</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview": {"width": 390, "height": 1666}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const mode = this.props.mode ?? 'light', d = mode === 'dark', lay = this.props.layout ?? 'four';
+    const tint = d ? { '--rw': 'rgba(255,255,255,.045)', '--tq': '#394042', '--to': '#3F3A20', '--tc': '#4B2A26', '--ha': '#7A4A46', '--hf': '#F5F1E8', '--mb': '#6A5E27', '--gap': '12px' } : { '--rw': 'rgba(255,255,255,.3)', '--tq': '#D3D9D7', '--to': '#E1DCC5', '--tc': '#EEDFD7', '--ha': '#D9B4AA', '--hf': '#28100C', '--mb': '#51471B', '--gap': '12px' };
+    const scheme = this.props.scheme ?? 'deep';
+    if (scheme === 'soft') Object.assign(tint, d ? { '--acc': '#74443E', '--acctx': '#F5F1E8', '--on-bg': '#EBD3C9', '--on-btn': 'rgba(245,241,232,.16)', '--olive': '#5F5830', '--quail': '#5C686A', '--quailtx': '#F5F1E8', '--dot-cran': '#C98F87', '--dot-olive': '#B0A66A', '--dot-quail': '#9AA6A8' }
+      : { '--acc': '#E8CCC2', '--acctx': '#28100C', '--on-bg': '#F8F1EB', '--on-btn': 'rgba(248,241,235,.75)', '--olive': '#DAD4B4', '--olivetx': '#28100C', '--quail': '#CBD3D1', '--quailtx': '#28100C', '--dot-cran': '#B0655E', '--dot-olive': '#8C8246', '--dot-quail': '#7D8689' });
+    if (scheme === 'deep') Object.assign(tint, d ? { '--acc': '#7E3034', '--ha': '#7E3034', '--hf': '#F5F1E8' } : { '--ha': '#591E21', '--hf': '#F5F1E8' });
+    const extra = { four: { icon: 'Television', name: 'TV', state: 'Off', right: [{ icon: 'Power', label: 'Turn on' }] }, middle: { icon: 'Flash', tone: 'olive', name: 'Energy', state: 'Using 420 W now', right: [{ text: '6.2 kWh' }] },
+      round: { icon: 'Music', tone: 'cran', name: 'Song title', state: 'Artist', right: [{ icon: 'SkipPrevious', label: 'Previous' }, { icon: 'Pause', label: 'Pause', tone: 'cran' }, { icon: 'SkipNext', label: 'Next' }] } };
+    const cut = this.props.cut === 'yes';
+    return { box: cut ? 'height: 844px; overflow: hidden' : 'height: 1666px', isCut: cut, notCut: !cut, mode, scheme, is_four: lay === 'four', is_middle: lay === 'middle', is_round: lay === 'round',
+      vars: Object.assign({}, window.HATheme ? window.HATheme('soft', mode) : {}, tint),
+      sRooms: { kind: 'sep', icon: 'Home', name: 'Rooms' }, sScenes: { kind: 'sep', icon: 'Movie', name: 'Scenes' },
+      rooms: [
+        { icon: 'Sofa', name: 'Living room', state: '21.0° · 3 on', on: true },
+        { icon: 'SilverwareForkKnife', name: 'Kitchen', state: '20.5° · 1 on', on: true },
+        { icon: 'TableChair', name: 'Dining room', state: '20.5° · Off' },
+        { icon: 'Desk', name: 'Office', state: '19.0° · Off' },
+        { icon: 'Bed', name: 'Bedroom', state: '17.5° · Off' },
+        { icon: 'Shower', name: 'Bathroom', state: '21.5° · Off' },
+        { icon: 'PackageVariantClosed', name: 'Storage', state: 'Off' },
+        { icon: 'Attic', name: 'Attic', state: '16.0° · Off' }],
+      a: [
+        { kind: 'sep', icon: 'Account', name: 'Today' },
+        { bottom: [{ icon: 'Account', text: 'Person 1 · Home', tone: 'cran' }, { icon: 'Account', text: 'Person 2 · Away' }] },
+        { icon: 'Cloud', tone: 'quail', name: 'Partly cloudy', state: 'Outside 7 °C', bottom: [{ icon: 'Rain', text: '20%' }, { icon: 'Droplet', text: '81%' }, { icon: 'Wind', text: '14 km/h' }] },
+        { events: [/^Glance/.test(this.props.hero || '') ? { day: '25', month: 'Dec', name: 'Dinner', time: '19:30', tone: 'cran' } : { day: '4', month: 'Jan', name: 'Example event', time: '10:00', tone: 'cran' }, { day: '6', month: 'Jan', name: 'Paper collection', time: 'All day', tone: 'olive' }, { day: '9', month: 'Jan', name: 'Example event', time: '19:30', tone: 'quail' }] }],
+      cal: { events: [{ day: '25', month: 'Dec', name: 'Dinner', time: '19:30', tone: 'cran' }, { day: '26', month: 'Dec', name: 'Brunch', time: '11:00', tone: 'quail' }, { day: '6', month: 'Jan', name: 'Paper collection', time: 'All day', tone: 'olive' }] },
+      scenes: { bottom: [{ icon: 'Movie', text: 'Movie' }, { icon: 'Coffee', text: 'Morning' }, { icon: 'Moon', text: 'Night' }] },
+      now: [{ kind: 'sep', icon: 'Sun', name: 'Right now' }, { icon: 'Lightbulb', name: 'All lights', state: '4 on', on: true, right: [{ icon: 'Power', label: 'All lights off' }] },
+        { icon: 'Thermostat', tone: 'olive', name: 'Heating', state: 'Heating to 21.0°', right: [{ icon: 'Minus', label: 'Lower' }, { text: '21.0°', label: 'Target temperature' }, { icon: 'Plus', label: 'Raise' }] },
+        { icon: 'Blinds', tone: 'quail', name: 'All blinds', state: 'Open', right: [{ icon: 'ArrowUp', label: 'Open' }, { icon: 'Stop', label: 'Stop' }, { icon: 'ArrowDown', label: 'Close' }] }, extra[lay] || extra.four],
+      foot: { tall: true, bottom: [{ icon: 'Lightbulb', text: 'Lights' }, { icon: 'Thermostat', text: 'Climate' }, { icon: 'Music', text: 'Media' }, { icon: 'Flash', text: 'Energy' }] } };
+  }
+}
+</script>
+</body>
+</html>
