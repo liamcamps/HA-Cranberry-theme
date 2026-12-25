@@ -1,0 +1,74 @@
+cranberry_tile:
+  name: "Cranberry tile"
+  version: "1.0"
+  creator: "liamcamps"
+  description: "Turns a button that is two rows high into a square tile, like the four beside the hero."
+  supported:
+    - button
+  editor:
+    - name: layout
+      label: "Layout"
+      selector:
+        select:
+          mode: dropdown
+          options:
+            - label: "Big value on top, name below"
+              value: value
+            - label: "Icon on top, name and state below"
+              value: text
+            - label: "Only the buttons on top, name below"
+              value: people
+    - name: colour
+      label: "Colour"
+      selector:
+        select:
+          mode: dropdown
+          options:
+            - label: "Canvas"
+              value: canvas
+            - label: "Quail"
+              value: weather
+            - label: "Rose"
+              value: energy
+            - label: "Olive"
+              value: music
+  code: |
+    ${(() => {
+      const o = this.config.cranberry_tile || {};
+      const layout = o.layout || 'value';
+      const colour = ['weather', 'energy', 'music'].includes(o.colour) ? `var(--cranberry-tile-${o.colour})` : 'var(--card-background-color)';
+      const shared = `
+        .bubble-container { background-color: ${colour} !important; border-radius: 28px !important; }
+        .bubble-background { background-color: transparent !important; border-radius: 28px !important; }
+        .bubble-content-container { display: contents !important; }
+        .bubble-icon-container { position: absolute; margin: 0 !important; background: none !important; pointer-events: auto; --mdc-icon-size: 28px; }
+        .bubble-main-icon { color: var(--primary-text-color) !important; opacity: 1 !important; }
+        .bubble-name-container { position: absolute !important; inset: 14px 18px 14px !important; margin: 0 !important; line-height: 1.3; }
+        .bubble-name { font-size: 15px !important; line-height: 20px; font-weight: 600; }
+        .bubble-sub-button-container { position: absolute; top: 12px; margin: 0 !important; padding: 0 !important; }
+      `;
+      if (layout === 'text') return shared + `
+        .bubble-icon-container { top: 11px; left: 12px; }
+        .bubble-name-container { justify-content: flex-end !important; }
+        .bubble-state { font-size: 14px !important; line-height: 19px; opacity: 1; }
+        .bubble-sub-button-container { right: 12px; }
+        .bubble-sub-button { height: 44px !important; min-width: 44px !important; width: 44px; padding: 0 !important; justify-content: center;
+          border-radius: 50% !important; background-color: var(--cranberry-olive) !important; color: var(--cranberry-on-accent) !important; }
+      `;
+      if (layout === 'people') return shared + `
+        .bubble-icon-container { display: none !important; }
+        .bubble-name-container { justify-content: flex-end !important; }
+        .bubble-state { display: none !important; }
+        .bubble-sub-button-container { left: 14px; right: auto; gap: 0 !important; }
+        .bubble-sub-button-group { gap: 0 !important; }
+        .bubble-sub-button { height: 44px !important; min-width: 44px !important; width: 44px; padding: 0 !important; justify-content: center;
+          border-radius: 50% !important; box-shadow: 0 0 0 3px ${colour}; background-color: var(--cranberry-sub) !important; color: var(--primary-text-color) !important; }
+        .bubble-sub-button.background-on { background-color: var(--cranberry-accent) !important; color: var(--cranberry-on-accent) !important; }
+        .bubble-sub-button + .bubble-sub-button { margin-left: -6px !important; }
+      `;
+      return shared + `
+        .bubble-icon-container { top: 11px; right: 12px; }
+        .bubble-name-container { flex-direction: column-reverse !important; justify-content: space-between !important; }
+        .bubble-state { font-size: 32px !important; line-height: 38px; font-weight: 600; letter-spacing: -.01em; opacity: 1; white-space: nowrap !important; }
+      `;
+    })()}

@@ -19,11 +19,17 @@ Cranberry:
   bubble-sub-button-background-color: "var(--cranberry-sub)"
   bubble-accent-color: "var(--cranberry-accent)"
   bubble-slider-fill-color: "var(--cranberry-fill)"
+  bubble-media-player-play-pause-icon-color: "var(--cranberry-on-accent)"
   bubble-line-background-color: "var(--divider-color)"
   bubble-pop-up-main-background-color: "var(--primary-background-color)"
   bubble-select-list-background-color: "var(--card-background-color)"
   bubble-box-shadow: "var(--ha-card-box-shadow)"
   bubble-footer-box-shadow: "var(--ha-card-box-shadow)"
+
+  # Room for three columns on a wall tablet
+  ha-view-sections-column-min-width: "270px"
+  ha-section-grid-row-gap: "12px"
+  ha-section-grid-column-gap: "12px"
 
   # Home Assistant, linked to the mode colours below
   accent-color: "var(--cranberry-accent)"
@@ -73,6 +79,10 @@ Cranberry:
       cranberry-tile-weather: "#D3D9D7"
       cranberry-tile-energy: "#EEDFD7"
       cranberry-tile-music: "#E1DCC5"
+      graph-color-1: "#8A3237"
+      graph-color-2: "#7D8689"
+      graph-color-3: "#8C8246"
+      graph-color-4: "#C08A7E"
     dark:
       primary-color: "#D9A79C"
       text-primary-color: "#28100C"
@@ -94,3 +104,7 @@ Cranberry:
       cranberry-tile-weather: "#394042"
       cranberry-tile-energy: "#4B2A26"
       cranberry-tile-music: "#3F3A20"
+      graph-color-1: "#D9A79C"
+      graph-color-2: "#7D8689"
+      graph-color-3: "#B9A77E"
+      graph-color-4: "#A0524F"

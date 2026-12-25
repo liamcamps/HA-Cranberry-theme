@@ -1,0 +1,1796 @@
+# The Cranberry home page. Paste this into an empty dashboard: Edit dashboard, menu, Raw configuration editor.
+title: Home
+views:
+  - title: Home
+    path: home
+    icon: lucide:house
+    type: sections
+    max_columns: 3
+    theme: Cranberry
+    sections:
+      - type: grid
+        column_span: 3
+        cards:
+          - type: custom:cranberry-hero-card
+            openings:
+              entities:
+                - binary_sensor.back_door
+            safety:
+              entities:
+                - binary_sensor.water_leak
+            chores:
+              entities:
+                - input_boolean.washing_done
+            events:
+              entities:
+                - calendar.family
+            tomorrow:
+              entities:
+                - calendar.family
+            lights:
+              entities:
+                - light.living_room_ceiling
+                - light.living_room_floor_lamp
+                - light.kitchen_ceiling
+                - light.kitchen_worktop
+                - light.dining_room_ceiling
+                - light.office_ceiling
+                - light.office_desk_lamp
+                - light.bedroom_ceiling
+                - light.bedroom_bedside_lamp
+                - light.bathroom_ceiling
+                - light.bathroom_mirror
+                - light.storage_ceiling
+                - light.attic_ceiling
+            grid_options:
+              columns: 24
+              rows: auto
+          - type: custom:bubble-card
+            card_type: button
+            button_type: state
+            scrolling_effect: false
+            entity: weather.home
+            name: "{{ {'clear-night':'Clear night','sunny':'Sunny','partlycloudy':'Partly cloudy','cloudy':'Cloudy','rainy':'Rain','pouring':'Heavy rain','snowy':'Snow','snowy-rainy':'Sleet','fog':'Fog','lightning':'Thunder','lightning-rainy':'Thunder and rain','windy':'Windy','windy-variant':'Windy','hail':'Hail'}.get(states(entity), 'No weather yet') }}"
+            icon: "{{ {'clear-night':'lucide:moon','sunny':'lucide:sun','partlycloudy':'lucide:cloud-sun','cloudy':'lucide:cloud','rainy':'lucide:cloud-rain','pouring':'lucide:cloud-rain-wind','snowy':'lucide:snowflake','snowy-rainy':'lucide:cloud-snow','fog':'lucide:cloud-fog','lightning':'lucide:cloud-lightning','lightning-rainy':'lucide:cloud-lightning','windy':'lucide:wind','windy-variant':'lucide:wind','hail':'lucide:cloud-hail'}.get(states(entity), 'lucide:cloud') }}"
+            state_content: "{% set t = state_attr(entity,'temperature') %}{{ t | round ~ '°' if t is not none else '–' }}"
+            button_action:
+              tap_action:
+                action: more-info
+            modules:
+              - cranberry_tile
+            cranberry_tile:
+              layout: value
+              colour: weather
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: custom:bubble-card
+            card_type: button
+            button_type: state
+            scrolling_effect: false
+            entity: zone.home
+            icon: lucide:users
+            name: "{% set h = expand(['person.person_1', 'person.person_2']) | selectattr('state','eq','home') | map(attribute='name') | list %}{{ 'Everyone is home' if h | count == 2 else h[0] ~ ' is home' if h else 'Nobody is home' }}"
+            button_action:
+              tap_action:
+                action: navigate
+                navigation_path: /map
+            sub_button:
+              - entity: person.person_1
+                icon: lucide:user
+              - entity: person.person_2
+                icon: lucide:user
+            modules:
+              - cranberry_tile
+            cranberry_tile:
+              layout: people
+              colour: canvas
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: custom:bubble-card
+            card_type: button
+            button_type: state
+            scrolling_effect: false
+            entity: sensor.power_now
+            name: "{{ states('sensor.energy_today') }} kWh today"
+            icon: lucide:zap
+            state_content: "{% set w = states(entity) | float(0) %}{{ '%.1f kW' | format(w / 1000) if w >= 1000 else w | round | string ~ ' W' }}"
+            button_action:
+              tap_action:
+                action: navigate
+                navigation_path: "#energy"
+            modules:
+              - cranberry_tile
+            cranberry_tile:
+              layout: value
+              colour: energy
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: custom:bubble-card
+            card_type: button
+            button_type: state
+            scrolling_effect: false
+            entity: media_player.living_room_speaker
+            icon: lucide:music
+            force_icon: true
+            name: "{{ state_attr(entity,'media_title') or ('Playing' if is_state(entity,'playing') else 'No music') }}"
+            state_content: "{{ state_attr(entity,'media_artist') or 'Living room' }}"
+            button_action:
+              tap_action:
+                action: navigate
+                navigation_path: "#media"
+            sub_button:
+              - name: Play or pause
+                icon: "{{ 'lucide:pause' if is_state('media_player.living_room_speaker','playing') else 'lucide:play' }}"
+                state_background: false
+                tap_action:
+                  action: perform-action
+                  perform_action: media_player.media_play_pause
+                  target:
+                    entity_id: media_player.living_room_speaker
+            modules:
+              - cranberry_tile
+            cranberry_tile:
+              layout: text
+              colour: music
+            grid_options:
+              columns: 6
+              rows: 2
+      - type: grid
+        column_span: 2
+        cards:
+          - type: custom:bubble-card
+            card_type: separator
+            name: Rooms
+            icon: lucide:house
+            grid_options:
+              columns: full
+              rows: 1
+          - type: custom:bubble-card
+            card_type: button
+            button_type: switch
+            entity: light.living_room
+            name: Living room
+            icon: lucide:sofa
+            state_content: "{{ states('sensor.living_room_temperature') }}° · {% set n = expand(entity) | selectattr('state','eq','on') | list | count %}{{ n ~ ' on' if n else 'Off' }}"
+            button_action:
+              tap_action:
+                action: navigate
+                navigation_path: "#living-room"
+              hold_action:
+                action: toggle
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+              rows: 1
+          - type: custom:bubble-card
+            card_type: button
+            button_type: switch
+            entity: light.kitchen
+            name: Kitchen
+            icon: lucide:cooking-pot
+            state_content: "{{ states('sensor.kitchen_temperature') }}° · {% set n = expand(entity) | selectattr('state','eq','on') | list | count %}{{ n ~ ' on' if n else 'Off' }}"
+            button_action:
+              tap_action:
+                action: navigate
+                navigation_path: "#kitchen"
+              hold_action:
+                action: toggle
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+              rows: 1
+          - type: custom:bubble-card
+            card_type: button
+            button_type: switch
+            entity: light.dining_room
+            name: Dining room
+            icon: lucide:utensils
+            state_content: "{{ states('sensor.dining_room_temperature') }}° · {% set n = expand(entity) | selectattr('state','eq','on') | list | count %}{{ n ~ ' on' if n else 'Off' }}"
+            button_action:
+              tap_action:
+                action: navigate
+                navigation_path: "#dining-room"
+              hold_action:
+                action: toggle
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+              rows: 1
+          - type: custom:bubble-card
+            card_type: button
+            button_type: switch
+            entity: light.office
+            name: Office
+            icon: lucide:lamp-desk
+            state_content: "{{ states('sensor.office_temperature') }}° · {% set n = expand(entity) | selectattr('state','eq','on') | list | count %}{{ n ~ ' on' if n else 'Off' }}"
+            button_action:
+              tap_action:
+                action: navigate
+                navigation_path: "#office"
+              hold_action:
+                action: toggle
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+              rows: 1
+          - type: custom:bubble-card
+            card_type: button
+            button_type: switch
+            entity: light.bedroom
+            name: Bedroom
+            icon: lucide:bed-double
+            state_content: "{{ states('sensor.bedroom_temperature') }}° · {% set n = expand(entity) | selectattr('state','eq','on') | list | count %}{{ n ~ ' on' if n else 'Off' }}"
+            button_action:
+              tap_action:
+                action: navigate
+                navigation_path: "#bedroom"
+              hold_action:
+                action: toggle
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+              rows: 1
+          - type: custom:bubble-card
+            card_type: button
+            button_type: switch
+            entity: light.bathroom
+            name: Bathroom
+            icon: lucide:shower-head
+            state_content: "{{ states('sensor.bathroom_temperature') }}° · {% set n = expand(entity) | selectattr('state','eq','on') | list | count %}{{ n ~ ' on' if n else 'Off' }}"
+            button_action:
+              tap_action:
+                action: navigate
+                navigation_path: "#bathroom"
+              hold_action:
+                action: toggle
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+              rows: 1
+          - type: custom:bubble-card
+            card_type: button
+            button_type: switch
+            entity: light.storage
+            name: Storage
+            icon: lucide:package
+            state_content: "{% set n = expand(entity) | selectattr('state','eq','on') | list | count %}{{ n ~ ' on' if n else 'Off' }}"
+            button_action:
+              tap_action:
+                action: navigate
+                navigation_path: "#storage"
+              hold_action:
+                action: toggle
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+              rows: 1
+          - type: custom:bubble-card
+            card_type: button
+            button_type: switch
+            entity: light.attic
+            name: Attic
+            icon: lucide:warehouse
+            state_content: "{{ states('sensor.attic_temperature') }}° · {% set n = expand(entity) | selectattr('state','eq','on') | list | count %}{{ n ~ ' on' if n else 'Off' }}"
+            button_action:
+              tap_action:
+                action: navigate
+                navigation_path: "#attic"
+              hold_action:
+                action: toggle
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+              rows: 1
+          - type: custom:bubble-card
+            card_type: calendar
+            entities:
+              - entity: calendar.family
+                color: var(--cranberry-accent)
+            limit: 3
+            days: 14
+            grid_options:
+              columns: 12
+              rows: 3
+          - type: vertical-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: separator
+                name: Scenes
+                icon: lucide:clapperboard
+              - type: custom:bubble-card
+                card_type: sub-buttons
+                sub_button:
+                  main: []
+                  bottom:
+                    - group:
+                        - name: Movie
+                          icon: lucide:clapperboard
+                          show_name: true
+                          tap_action:
+                            action: perform-action
+                            perform_action: scene.turn_on
+                            target:
+                              entity_id: scene.movie
+                        - name: Morning
+                          icon: lucide:coffee
+                          show_name: true
+                          tap_action:
+                            action: perform-action
+                            perform_action: scene.turn_on
+                            target:
+                              entity_id: scene.morning
+                        - name: Night
+                          icon: lucide:moon
+                          show_name: true
+                          tap_action:
+                            action: perform-action
+                            perform_action: scene.turn_on
+                            target:
+                              entity_id: scene.night
+                      buttons_layout: inline
+            grid_options:
+              columns: 12
+      - type: grid
+        cards:
+          - type: custom:bubble-card
+            card_type: separator
+            name: Right now
+            icon: lucide:sun
+            grid_options:
+              columns: full
+              rows: 1
+          - type: custom:bubble-card
+            card_type: button
+            entity: light.all_lights
+            name: All lights
+            icon: lucide:lightbulb
+            state_content: "{% set n = expand(entity) | selectattr('state','eq','on') | list | count %}{{ n ~ ' on' if n else 'Off' }}"
+            grid_options:
+              columns: full
+              rows: 1
+            button_action:
+              tap_action:
+                action: navigate
+                navigation_path: "#lights"
+            sub_button:
+              - name: Turn on or off
+                icon: lucide:power
+                state_background: false
+                tap_action:
+                  action: perform-action
+                  perform_action: light.toggle
+                  target:
+                    entity_id: light.all_lights
+          - type: custom:bubble-card
+            card_type: climate
+            entity: climate.living_room
+            name: Heating
+            icon: lucide:thermometer
+            state_content: "{{ 'Off' if is_state(entity,'off') else ('Heating to ' if is_state_attr(entity,'hvac_action','heating') else 'Set to ') ~ state_attr(entity,'temperature') ~ '°' }}"
+            grid_options:
+              columns: full
+              rows: 1
+          - type: custom:bubble-card
+            card_type: cover
+            entity: cover.all_blinds
+            name: All blinds
+            icon_open: lucide:blinds
+            icon_close: lucide:blinds
+            icon_up: lucide:arrow-up
+            icon_down: lucide:arrow-down
+            state_content: "{% set p = state_attr(entity,'current_position') %}{{ 'Closed' if is_state(entity,'closed') else 'Open' ~ (' · ' ~ p ~ '%' if p is not none and p < 100 else '') }}"
+            grid_options:
+              columns: full
+              rows: 1
+          - type: custom:bubble-card
+            card_type: media-player
+            entity: media_player.tv
+            name: TV
+            icon: lucide:tv
+            force_icon: true
+            grid_options:
+              columns: full
+              rows: 1
+      - type: grid
+        column_span: 3
+        cards:
+          - type: custom:bubble-card
+            card_type: pop-up
+            hash: "#living-room"
+            name: Living room
+            icon: lucide:sofa
+            popup_mode: adaptive-dialog
+            width_desktop: 560px
+            bg_opacity: '100'
+            with_bottom_offset: true
+            entity: light.living_room
+            button_type: switch
+            state_content: "{{ states('sensor.living_room_temperature') }}° · {% set n = expand(entity) | selectattr('state','eq','on') | list | count %}{{ n ~ ' on' if n else 'Off' }}"
+            sub_button:
+              - name: Turn on or off
+                icon: lucide:power
+                state_background: false
+                tap_action:
+                  action: perform-action
+                  perform_action: light.toggle
+                  target:
+                    entity_id: light.living_room
+            cards:
+              - type: custom:bubble-card
+                card_type: separator
+                name: Lights
+                icon: lucide:lightbulb
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: light.living_room_ceiling
+                name: Ceiling light
+                icon: lucide:lamp-ceiling
+                state_content: "{{ (state_attr(entity,'brightness') / 2.55) | round ~ '%' if is_state(entity,'on') else 'Off' }}"
+                slider_value_position: hidden
+                allow_light_slider_to_0: true
+                sub_button:
+                  - name: Turn on or off
+                    icon: lucide:power
+                    state_background: false
+                    tap_action:
+                      action: perform-action
+                      perform_action: light.toggle
+                      target:
+                        entity_id: light.living_room_ceiling
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: light.living_room_floor_lamp
+                name: Floor lamp
+                icon: lucide:lamp-floor
+                state_content: "{{ (state_attr(entity,'brightness') / 2.55) | round ~ '%' if is_state(entity,'on') else 'Off' }}"
+                slider_value_position: hidden
+                allow_light_slider_to_0: true
+                sub_button:
+                  - name: Turn on or off
+                    icon: lucide:power
+                    state_background: false
+                    tap_action:
+                      action: perform-action
+                      perform_action: light.toggle
+                      target:
+                        entity_id: light.living_room_floor_lamp
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: sub-buttons
+                sub_button:
+                  main: []
+                  bottom:
+                    - group:
+                        - name: Bright
+                          icon: lucide:sun
+                          show_name: true
+                          tap_action:
+                            action: perform-action
+                            perform_action: scene.turn_on
+                            target:
+                              entity_id: scene.living_room_bright
+                        - name: Movie
+                          icon: lucide:clapperboard
+                          show_name: true
+                          tap_action:
+                            action: perform-action
+                            perform_action: scene.turn_on
+                            target:
+                              entity_id: scene.movie
+                        - name: Relax
+                          icon: lucide:moon
+                          show_name: true
+                          tap_action:
+                            action: perform-action
+                            perform_action: scene.turn_on
+                            target:
+                              entity_id: scene.living_room_relax
+                      buttons_layout: inline
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: separator
+                name: Comfort
+                icon: lucide:thermometer
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: climate
+                entity: climate.living_room
+                name: Radiator
+                icon: lucide:flame
+                state_content: "{{ 'Off' if is_state(entity,'off') else ('Heating to ' if is_state_attr(entity,'hvac_action','heating') else 'Set to ') ~ state_attr(entity,'temperature') ~ '°' }}"
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: cover
+                entity: cover.living_room_blinds
+                name: Blinds
+                icon_open: lucide:blinds
+                icon_close: lucide:blinds
+                icon_up: lucide:arrow-up
+                icon_down: lucide:arrow-down
+                state_content: "{% set p = state_attr(entity,'current_position') %}{{ 'Closed' if is_state(entity,'closed') else 'Open' ~ (' · ' ~ p ~ '%' if p is not none and p < 100 else '') }}"
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: separator
+                name: Media
+                icon: lucide:tv
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: media-player
+                entity: media_player.living_room_speaker
+                name: Speaker
+                icon: lucide:music
+                force_icon: true
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: media-player
+                entity: media_player.tv
+                name: TV
+                icon: lucide:tv
+                force_icon: true
+                grid_options:
+                  columns: full
+                  rows: 1
+          - type: custom:bubble-card
+            card_type: pop-up
+            hash: "#kitchen"
+            name: Kitchen
+            icon: lucide:cooking-pot
+            popup_mode: adaptive-dialog
+            width_desktop: 560px
+            bg_opacity: '100'
+            with_bottom_offset: true
+            entity: light.kitchen
+            button_type: switch
+            state_content: "{{ states('sensor.kitchen_temperature') }}° · {% set n = expand(entity) | selectattr('state','eq','on') | list | count %}{{ n ~ ' on' if n else 'Off' }}"
+            sub_button:
+              - name: Turn on or off
+                icon: lucide:power
+                state_background: false
+                tap_action:
+                  action: perform-action
+                  perform_action: light.toggle
+                  target:
+                    entity_id: light.kitchen
+            cards:
+              - type: custom:bubble-card
+                card_type: separator
+                name: Lights
+                icon: lucide:lightbulb
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: light.kitchen_ceiling
+                name: Ceiling light
+                icon: lucide:lamp-ceiling
+                state_content: "{{ (state_attr(entity,'brightness') / 2.55) | round ~ '%' if is_state(entity,'on') else 'Off' }}"
+                slider_value_position: hidden
+                allow_light_slider_to_0: true
+                sub_button:
+                  - name: Turn on or off
+                    icon: lucide:power
+                    state_background: false
+                    tap_action:
+                      action: perform-action
+                      perform_action: light.toggle
+                      target:
+                        entity_id: light.kitchen_ceiling
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: light.kitchen_worktop
+                name: Worktop light
+                icon: lucide:lamp
+                state_content: "{{ (state_attr(entity,'brightness') / 2.55) | round ~ '%' if is_state(entity,'on') else 'Off' }}"
+                slider_value_position: hidden
+                allow_light_slider_to_0: true
+                sub_button:
+                  - name: Turn on or off
+                    icon: lucide:power
+                    state_background: false
+                    tap_action:
+                      action: perform-action
+                      perform_action: light.toggle
+                      target:
+                        entity_id: light.kitchen_worktop
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: separator
+                name: Comfort
+                icon: lucide:thermometer
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: climate
+                entity: climate.kitchen
+                name: Radiator
+                icon: lucide:flame
+                state_content: "{{ 'Off' if is_state(entity,'off') else ('Heating to ' if is_state_attr(entity,'hvac_action','heating') else 'Set to ') ~ state_attr(entity,'temperature') ~ '°' }}"
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: separator
+                name: Devices
+                icon: lucide:plug
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: button
+                entity: switch.coffee_machine
+                name: Coffee machine
+                icon: lucide:coffee
+                state_content:
+                  - state
+                grid_options:
+                  columns: full
+                  rows: 1
+          - type: custom:bubble-card
+            card_type: pop-up
+            hash: "#dining-room"
+            name: Dining room
+            icon: lucide:utensils
+            popup_mode: adaptive-dialog
+            width_desktop: 560px
+            bg_opacity: '100'
+            with_bottom_offset: true
+            entity: light.dining_room
+            button_type: switch
+            state_content: "{{ states('sensor.dining_room_temperature') }}° · {% set n = expand(entity) | selectattr('state','eq','on') | list | count %}{{ n ~ ' on' if n else 'Off' }}"
+            sub_button:
+              - name: Turn on or off
+                icon: lucide:power
+                state_background: false
+                tap_action:
+                  action: perform-action
+                  perform_action: light.toggle
+                  target:
+                    entity_id: light.dining_room
+            cards:
+              - type: custom:bubble-card
+                card_type: separator
+                name: Lights
+                icon: lucide:lightbulb
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: light.dining_room_ceiling
+                name: Ceiling light
+                icon: lucide:lamp-ceiling
+                state_content: "{{ (state_attr(entity,'brightness') / 2.55) | round ~ '%' if is_state(entity,'on') else 'Off' }}"
+                slider_value_position: hidden
+                allow_light_slider_to_0: true
+                sub_button:
+                  - name: Turn on or off
+                    icon: lucide:power
+                    state_background: false
+                    tap_action:
+                      action: perform-action
+                      perform_action: light.toggle
+                      target:
+                        entity_id: light.dining_room_ceiling
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: separator
+                name: Comfort
+                icon: lucide:thermometer
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: climate
+                entity: climate.dining_room
+                name: Radiator
+                icon: lucide:flame
+                state_content: "{{ 'Off' if is_state(entity,'off') else ('Heating to ' if is_state_attr(entity,'hvac_action','heating') else 'Set to ') ~ state_attr(entity,'temperature') ~ '°' }}"
+                grid_options:
+                  columns: full
+                  rows: 1
+          - type: custom:bubble-card
+            card_type: pop-up
+            hash: "#office"
+            name: Office
+            icon: lucide:lamp-desk
+            popup_mode: adaptive-dialog
+            width_desktop: 560px
+            bg_opacity: '100'
+            with_bottom_offset: true
+            entity: light.office
+            button_type: switch
+            state_content: "{{ states('sensor.office_temperature') }}° · {% set n = expand(entity) | selectattr('state','eq','on') | list | count %}{{ n ~ ' on' if n else 'Off' }}"
+            sub_button:
+              - name: Turn on or off
+                icon: lucide:power
+                state_background: false
+                tap_action:
+                  action: perform-action
+                  perform_action: light.toggle
+                  target:
+                    entity_id: light.office
+            cards:
+              - type: custom:bubble-card
+                card_type: separator
+                name: Lights
+                icon: lucide:lightbulb
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: light.office_ceiling
+                name: Ceiling light
+                icon: lucide:lamp-ceiling
+                state_content: "{{ (state_attr(entity,'brightness') / 2.55) | round ~ '%' if is_state(entity,'on') else 'Off' }}"
+                slider_value_position: hidden
+                allow_light_slider_to_0: true
+                sub_button:
+                  - name: Turn on or off
+                    icon: lucide:power
+                    state_background: false
+                    tap_action:
+                      action: perform-action
+                      perform_action: light.toggle
+                      target:
+                        entity_id: light.office_ceiling
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: light.office_desk_lamp
+                name: Desk lamp
+                icon: lucide:lamp-desk
+                state_content: "{{ (state_attr(entity,'brightness') / 2.55) | round ~ '%' if is_state(entity,'on') else 'Off' }}"
+                slider_value_position: hidden
+                allow_light_slider_to_0: true
+                sub_button:
+                  - name: Turn on or off
+                    icon: lucide:power
+                    state_background: false
+                    tap_action:
+                      action: perform-action
+                      perform_action: light.toggle
+                      target:
+                        entity_id: light.office_desk_lamp
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: separator
+                name: Comfort
+                icon: lucide:thermometer
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: climate
+                entity: climate.office
+                name: Radiator
+                icon: lucide:flame
+                state_content: "{{ 'Off' if is_state(entity,'off') else ('Heating to ' if is_state_attr(entity,'hvac_action','heating') else 'Set to ') ~ state_attr(entity,'temperature') ~ '°' }}"
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: cover
+                entity: cover.office_blinds
+                name: Blinds
+                icon_open: lucide:blinds
+                icon_close: lucide:blinds
+                icon_up: lucide:arrow-up
+                icon_down: lucide:arrow-down
+                state_content: "{% set p = state_attr(entity,'current_position') %}{{ 'Closed' if is_state(entity,'closed') else 'Open' ~ (' · ' ~ p ~ '%' if p is not none and p < 100 else '') }}"
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: separator
+                name: Devices
+                icon: lucide:plug
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: button
+                entity: switch.computer
+                name: Computer
+                icon: lucide:monitor
+                state_content:
+                  - state
+                grid_options:
+                  columns: full
+                  rows: 1
+          - type: custom:bubble-card
+            card_type: pop-up
+            hash: "#bedroom"
+            name: Bedroom
+            icon: lucide:bed-double
+            popup_mode: adaptive-dialog
+            width_desktop: 560px
+            bg_opacity: '100'
+            with_bottom_offset: true
+            entity: light.bedroom
+            button_type: switch
+            state_content: "{{ states('sensor.bedroom_temperature') }}° · {% set n = expand(entity) | selectattr('state','eq','on') | list | count %}{{ n ~ ' on' if n else 'Off' }}"
+            sub_button:
+              - name: Turn on or off
+                icon: lucide:power
+                state_background: false
+                tap_action:
+                  action: perform-action
+                  perform_action: light.toggle
+                  target:
+                    entity_id: light.bedroom
+            cards:
+              - type: custom:bubble-card
+                card_type: separator
+                name: Lights
+                icon: lucide:lightbulb
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: light.bedroom_ceiling
+                name: Ceiling light
+                icon: lucide:lamp-ceiling
+                state_content: "{{ (state_attr(entity,'brightness') / 2.55) | round ~ '%' if is_state(entity,'on') else 'Off' }}"
+                slider_value_position: hidden
+                allow_light_slider_to_0: true
+                sub_button:
+                  - name: Turn on or off
+                    icon: lucide:power
+                    state_background: false
+                    tap_action:
+                      action: perform-action
+                      perform_action: light.toggle
+                      target:
+                        entity_id: light.bedroom_ceiling
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: light.bedroom_bedside_lamp
+                name: Bedside lamp
+                icon: lucide:lamp
+                state_content: "{{ (state_attr(entity,'brightness') / 2.55) | round ~ '%' if is_state(entity,'on') else 'Off' }}"
+                slider_value_position: hidden
+                allow_light_slider_to_0: true
+                sub_button:
+                  - name: Turn on or off
+                    icon: lucide:power
+                    state_background: false
+                    tap_action:
+                      action: perform-action
+                      perform_action: light.toggle
+                      target:
+                        entity_id: light.bedroom_bedside_lamp
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: separator
+                name: Comfort
+                icon: lucide:thermometer
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: climate
+                entity: climate.bedroom
+                name: Radiator
+                icon: lucide:flame
+                state_content: "{{ 'Off' if is_state(entity,'off') else ('Heating to ' if is_state_attr(entity,'hvac_action','heating') else 'Set to ') ~ state_attr(entity,'temperature') ~ '°' }}"
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: cover
+                entity: cover.bedroom_blinds
+                name: Blinds
+                icon_open: lucide:blinds
+                icon_close: lucide:blinds
+                icon_up: lucide:arrow-up
+                icon_down: lucide:arrow-down
+                state_content: "{% set p = state_attr(entity,'current_position') %}{{ 'Closed' if is_state(entity,'closed') else 'Open' ~ (' · ' ~ p ~ '%' if p is not none and p < 100 else '') }}"
+                grid_options:
+                  columns: full
+                  rows: 1
+          - type: custom:bubble-card
+            card_type: pop-up
+            hash: "#bathroom"
+            name: Bathroom
+            icon: lucide:shower-head
+            popup_mode: adaptive-dialog
+            width_desktop: 560px
+            bg_opacity: '100'
+            with_bottom_offset: true
+            entity: light.bathroom
+            button_type: switch
+            state_content: "{{ states('sensor.bathroom_temperature') }}° · {% set n = expand(entity) | selectattr('state','eq','on') | list | count %}{{ n ~ ' on' if n else 'Off' }}"
+            sub_button:
+              - name: Turn on or off
+                icon: lucide:power
+                state_background: false
+                tap_action:
+                  action: perform-action
+                  perform_action: light.toggle
+                  target:
+                    entity_id: light.bathroom
+            cards:
+              - type: custom:bubble-card
+                card_type: separator
+                name: Lights
+                icon: lucide:lightbulb
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: light.bathroom_ceiling
+                name: Ceiling light
+                icon: lucide:lamp-ceiling
+                state_content: "{{ (state_attr(entity,'brightness') / 2.55) | round ~ '%' if is_state(entity,'on') else 'Off' }}"
+                slider_value_position: hidden
+                allow_light_slider_to_0: true
+                sub_button:
+                  - name: Turn on or off
+                    icon: lucide:power
+                    state_background: false
+                    tap_action:
+                      action: perform-action
+                      perform_action: light.toggle
+                      target:
+                        entity_id: light.bathroom_ceiling
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: light.bathroom_mirror
+                name: Mirror light
+                icon: lucide:rectangle-vertical
+                state_content: "{{ (state_attr(entity,'brightness') / 2.55) | round ~ '%' if is_state(entity,'on') else 'Off' }}"
+                slider_value_position: hidden
+                allow_light_slider_to_0: true
+                sub_button:
+                  - name: Turn on or off
+                    icon: lucide:power
+                    state_background: false
+                    tap_action:
+                      action: perform-action
+                      perform_action: light.toggle
+                      target:
+                        entity_id: light.bathroom_mirror
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: separator
+                name: Comfort
+                icon: lucide:thermometer
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: climate
+                entity: climate.bathroom
+                name: Radiator
+                icon: lucide:flame
+                state_content: "{{ 'Off' if is_state(entity,'off') else ('Heating to ' if is_state_attr(entity,'hvac_action','heating') else 'Set to ') ~ state_attr(entity,'temperature') ~ '°' }}"
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: button
+                button_type: state
+                entity: sensor.bathroom_humidity
+                name: Humidity
+                icon: lucide:droplets
+                state_content:
+                  - state
+                grid_options:
+                  columns: full
+                  rows: 1
+          - type: custom:bubble-card
+            card_type: pop-up
+            hash: "#storage"
+            name: Storage
+            icon: lucide:package
+            popup_mode: adaptive-dialog
+            width_desktop: 560px
+            bg_opacity: '100'
+            with_bottom_offset: true
+            entity: light.storage
+            button_type: switch
+            state_content: "{% set n = expand(entity) | selectattr('state','eq','on') | list | count %}{{ n ~ ' on' if n else 'Off' }}"
+            sub_button:
+              - name: Turn on or off
+                icon: lucide:power
+                state_background: false
+                tap_action:
+                  action: perform-action
+                  perform_action: light.toggle
+                  target:
+                    entity_id: light.storage
+            cards:
+              - type: custom:bubble-card
+                card_type: separator
+                name: Lights
+                icon: lucide:lightbulb
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: light.storage_ceiling
+                name: Ceiling light
+                icon: lucide:lamp-ceiling
+                state_content: "{{ (state_attr(entity,'brightness') / 2.55) | round ~ '%' if is_state(entity,'on') else 'Off' }}"
+                slider_value_position: hidden
+                allow_light_slider_to_0: true
+                sub_button:
+                  - name: Turn on or off
+                    icon: lucide:power
+                    state_background: false
+                    tap_action:
+                      action: perform-action
+                      perform_action: light.toggle
+                      target:
+                        entity_id: light.storage_ceiling
+                grid_options:
+                  columns: full
+                  rows: 1
+          - type: custom:bubble-card
+            card_type: pop-up
+            hash: "#attic"
+            name: Attic
+            icon: lucide:warehouse
+            popup_mode: adaptive-dialog
+            width_desktop: 560px
+            bg_opacity: '100'
+            with_bottom_offset: true
+            entity: light.attic
+            button_type: switch
+            state_content: "{{ states('sensor.attic_temperature') }}° · {% set n = expand(entity) | selectattr('state','eq','on') | list | count %}{{ n ~ ' on' if n else 'Off' }}"
+            sub_button:
+              - name: Turn on or off
+                icon: lucide:power
+                state_background: false
+                tap_action:
+                  action: perform-action
+                  perform_action: light.toggle
+                  target:
+                    entity_id: light.attic
+            cards:
+              - type: custom:bubble-card
+                card_type: separator
+                name: Lights
+                icon: lucide:lightbulb
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: light.attic_ceiling
+                name: Ceiling light
+                icon: lucide:lamp-ceiling
+                state_content: "{{ (state_attr(entity,'brightness') / 2.55) | round ~ '%' if is_state(entity,'on') else 'Off' }}"
+                slider_value_position: hidden
+                allow_light_slider_to_0: true
+                sub_button:
+                  - name: Turn on or off
+                    icon: lucide:power
+                    state_background: false
+                    tap_action:
+                      action: perform-action
+                      perform_action: light.toggle
+                      target:
+                        entity_id: light.attic_ceiling
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: separator
+                name: Comfort
+                icon: lucide:thermometer
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: climate
+                entity: climate.attic
+                name: Radiator
+                icon: lucide:flame
+                state_content: "{{ 'Off' if is_state(entity,'off') else ('Heating to ' if is_state_attr(entity,'hvac_action','heating') else 'Set to ') ~ state_attr(entity,'temperature') ~ '°' }}"
+                grid_options:
+                  columns: full
+                  rows: 1
+          - type: custom:bubble-card
+            card_type: pop-up
+            hash: "#lights"
+            name: Lights
+            icon: lucide:lightbulb
+            popup_mode: adaptive-dialog
+            width_desktop: 560px
+            bg_opacity: '100'
+            with_bottom_offset: true
+            cards:
+              - type: custom:bubble-card
+                card_type: separator
+                name: All lights
+                icon: lucide:lightbulb
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: button
+                entity: light.all_lights
+                name: All lights
+                icon: lucide:lightbulb
+                state_content:
+                  - state
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: separator
+                name: Living room
+                icon: lucide:sofa
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: light.living_room_ceiling
+                name: Ceiling light
+                icon: lucide:lamp-ceiling
+                state_content: "{{ (state_attr(entity,'brightness') / 2.55) | round ~ '%' if is_state(entity,'on') else 'Off' }}"
+                slider_value_position: hidden
+                allow_light_slider_to_0: true
+                sub_button:
+                  - name: Turn on or off
+                    icon: lucide:power
+                    state_background: false
+                    tap_action:
+                      action: perform-action
+                      perform_action: light.toggle
+                      target:
+                        entity_id: light.living_room_ceiling
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: light.living_room_floor_lamp
+                name: Floor lamp
+                icon: lucide:lamp-floor
+                state_content: "{{ (state_attr(entity,'brightness') / 2.55) | round ~ '%' if is_state(entity,'on') else 'Off' }}"
+                slider_value_position: hidden
+                allow_light_slider_to_0: true
+                sub_button:
+                  - name: Turn on or off
+                    icon: lucide:power
+                    state_background: false
+                    tap_action:
+                      action: perform-action
+                      perform_action: light.toggle
+                      target:
+                        entity_id: light.living_room_floor_lamp
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: separator
+                name: Kitchen
+                icon: lucide:cooking-pot
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: light.kitchen_ceiling
+                name: Ceiling light
+                icon: lucide:lamp-ceiling
+                state_content: "{{ (state_attr(entity,'brightness') / 2.55) | round ~ '%' if is_state(entity,'on') else 'Off' }}"
+                slider_value_position: hidden
+                allow_light_slider_to_0: true
+                sub_button:
+                  - name: Turn on or off
+                    icon: lucide:power
+                    state_background: false
+                    tap_action:
+                      action: perform-action
+                      perform_action: light.toggle
+                      target:
+                        entity_id: light.kitchen_ceiling
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: light.kitchen_worktop
+                name: Worktop light
+                icon: lucide:lamp
+                state_content: "{{ (state_attr(entity,'brightness') / 2.55) | round ~ '%' if is_state(entity,'on') else 'Off' }}"
+                slider_value_position: hidden
+                allow_light_slider_to_0: true
+                sub_button:
+                  - name: Turn on or off
+                    icon: lucide:power
+                    state_background: false
+                    tap_action:
+                      action: perform-action
+                      perform_action: light.toggle
+                      target:
+                        entity_id: light.kitchen_worktop
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: separator
+                name: Dining room
+                icon: lucide:utensils
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: light.dining_room_ceiling
+                name: Ceiling light
+                icon: lucide:lamp-ceiling
+                state_content: "{{ (state_attr(entity,'brightness') / 2.55) | round ~ '%' if is_state(entity,'on') else 'Off' }}"
+                slider_value_position: hidden
+                allow_light_slider_to_0: true
+                sub_button:
+                  - name: Turn on or off
+                    icon: lucide:power
+                    state_background: false
+                    tap_action:
+                      action: perform-action
+                      perform_action: light.toggle
+                      target:
+                        entity_id: light.dining_room_ceiling
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: separator
+                name: Office
+                icon: lucide:lamp-desk
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: light.office_ceiling
+                name: Ceiling light
+                icon: lucide:lamp-ceiling
+                state_content: "{{ (state_attr(entity,'brightness') / 2.55) | round ~ '%' if is_state(entity,'on') else 'Off' }}"
+                slider_value_position: hidden
+                allow_light_slider_to_0: true
+                sub_button:
+                  - name: Turn on or off
+                    icon: lucide:power
+                    state_background: false
+                    tap_action:
+                      action: perform-action
+                      perform_action: light.toggle
+                      target:
+                        entity_id: light.office_ceiling
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: light.office_desk_lamp
+                name: Desk lamp
+                icon: lucide:lamp-desk
+                state_content: "{{ (state_attr(entity,'brightness') / 2.55) | round ~ '%' if is_state(entity,'on') else 'Off' }}"
+                slider_value_position: hidden
+                allow_light_slider_to_0: true
+                sub_button:
+                  - name: Turn on or off
+                    icon: lucide:power
+                    state_background: false
+                    tap_action:
+                      action: perform-action
+                      perform_action: light.toggle
+                      target:
+                        entity_id: light.office_desk_lamp
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: separator
+                name: Bedroom
+                icon: lucide:bed-double
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: light.bedroom_ceiling
+                name: Ceiling light
+                icon: lucide:lamp-ceiling
+                state_content: "{{ (state_attr(entity,'brightness') / 2.55) | round ~ '%' if is_state(entity,'on') else 'Off' }}"
+                slider_value_position: hidden
+                allow_light_slider_to_0: true
+                sub_button:
+                  - name: Turn on or off
+                    icon: lucide:power
+                    state_background: false
+                    tap_action:
+                      action: perform-action
+                      perform_action: light.toggle
+                      target:
+                        entity_id: light.bedroom_ceiling
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: light.bedroom_bedside_lamp
+                name: Bedside lamp
+                icon: lucide:lamp
+                state_content: "{{ (state_attr(entity,'brightness') / 2.55) | round ~ '%' if is_state(entity,'on') else 'Off' }}"
+                slider_value_position: hidden
+                allow_light_slider_to_0: true
+                sub_button:
+                  - name: Turn on or off
+                    icon: lucide:power
+                    state_background: false
+                    tap_action:
+                      action: perform-action
+                      perform_action: light.toggle
+                      target:
+                        entity_id: light.bedroom_bedside_lamp
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: separator
+                name: Bathroom
+                icon: lucide:shower-head
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: light.bathroom_ceiling
+                name: Ceiling light
+                icon: lucide:lamp-ceiling
+                state_content: "{{ (state_attr(entity,'brightness') / 2.55) | round ~ '%' if is_state(entity,'on') else 'Off' }}"
+                slider_value_position: hidden
+                allow_light_slider_to_0: true
+                sub_button:
+                  - name: Turn on or off
+                    icon: lucide:power
+                    state_background: false
+                    tap_action:
+                      action: perform-action
+                      perform_action: light.toggle
+                      target:
+                        entity_id: light.bathroom_ceiling
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: light.bathroom_mirror
+                name: Mirror light
+                icon: lucide:rectangle-vertical
+                state_content: "{{ (state_attr(entity,'brightness') / 2.55) | round ~ '%' if is_state(entity,'on') else 'Off' }}"
+                slider_value_position: hidden
+                allow_light_slider_to_0: true
+                sub_button:
+                  - name: Turn on or off
+                    icon: lucide:power
+                    state_background: false
+                    tap_action:
+                      action: perform-action
+                      perform_action: light.toggle
+                      target:
+                        entity_id: light.bathroom_mirror
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: separator
+                name: Storage
+                icon: lucide:package
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: light.storage_ceiling
+                name: Ceiling light
+                icon: lucide:lamp-ceiling
+                state_content: "{{ (state_attr(entity,'brightness') / 2.55) | round ~ '%' if is_state(entity,'on') else 'Off' }}"
+                slider_value_position: hidden
+                allow_light_slider_to_0: true
+                sub_button:
+                  - name: Turn on or off
+                    icon: lucide:power
+                    state_background: false
+                    tap_action:
+                      action: perform-action
+                      perform_action: light.toggle
+                      target:
+                        entity_id: light.storage_ceiling
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: separator
+                name: Attic
+                icon: lucide:warehouse
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: light.attic_ceiling
+                name: Ceiling light
+                icon: lucide:lamp-ceiling
+                state_content: "{{ (state_attr(entity,'brightness') / 2.55) | round ~ '%' if is_state(entity,'on') else 'Off' }}"
+                slider_value_position: hidden
+                allow_light_slider_to_0: true
+                sub_button:
+                  - name: Turn on or off
+                    icon: lucide:power
+                    state_background: false
+                    tap_action:
+                      action: perform-action
+                      perform_action: light.toggle
+                      target:
+                        entity_id: light.attic_ceiling
+                grid_options:
+                  columns: full
+                  rows: 1
+          - type: custom:bubble-card
+            card_type: pop-up
+            hash: "#climate"
+            name: Climate
+            icon: lucide:thermometer
+            popup_mode: adaptive-dialog
+            width_desktop: 560px
+            bg_opacity: '100'
+            with_bottom_offset: true
+            cards:
+              - type: custom:bubble-card
+                card_type: separator
+                name: Heating
+                icon: lucide:flame
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: climate
+                entity: climate.living_room
+                name: Living room
+                icon: lucide:sofa
+                state_content: "{{ 'Off' if is_state(entity,'off') else ('Heating to ' if is_state_attr(entity,'hvac_action','heating') else 'Set to ') ~ state_attr(entity,'temperature') ~ '°' }}"
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: climate
+                entity: climate.kitchen
+                name: Kitchen
+                icon: lucide:cooking-pot
+                state_content: "{{ 'Off' if is_state(entity,'off') else ('Heating to ' if is_state_attr(entity,'hvac_action','heating') else 'Set to ') ~ state_attr(entity,'temperature') ~ '°' }}"
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: climate
+                entity: climate.dining_room
+                name: Dining room
+                icon: lucide:utensils
+                state_content: "{{ 'Off' if is_state(entity,'off') else ('Heating to ' if is_state_attr(entity,'hvac_action','heating') else 'Set to ') ~ state_attr(entity,'temperature') ~ '°' }}"
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: climate
+                entity: climate.office
+                name: Office
+                icon: lucide:lamp-desk
+                state_content: "{{ 'Off' if is_state(entity,'off') else ('Heating to ' if is_state_attr(entity,'hvac_action','heating') else 'Set to ') ~ state_attr(entity,'temperature') ~ '°' }}"
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: climate
+                entity: climate.bedroom
+                name: Bedroom
+                icon: lucide:bed-double
+                state_content: "{{ 'Off' if is_state(entity,'off') else ('Heating to ' if is_state_attr(entity,'hvac_action','heating') else 'Set to ') ~ state_attr(entity,'temperature') ~ '°' }}"
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: climate
+                entity: climate.bathroom
+                name: Bathroom
+                icon: lucide:shower-head
+                state_content: "{{ 'Off' if is_state(entity,'off') else ('Heating to ' if is_state_attr(entity,'hvac_action','heating') else 'Set to ') ~ state_attr(entity,'temperature') ~ '°' }}"
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: climate
+                entity: climate.attic
+                name: Attic
+                icon: lucide:warehouse
+                state_content: "{{ 'Off' if is_state(entity,'off') else ('Heating to ' if is_state_attr(entity,'hvac_action','heating') else 'Set to ') ~ state_attr(entity,'temperature') ~ '°' }}"
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: separator
+                name: Blinds
+                icon: lucide:blinds
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: cover
+                entity: cover.all_blinds
+                name: All blinds
+                icon_open: lucide:blinds
+                icon_close: lucide:blinds
+                icon_up: lucide:arrow-up
+                icon_down: lucide:arrow-down
+                state_content: "{% set p = state_attr(entity,'current_position') %}{{ 'Closed' if is_state(entity,'closed') else 'Open' ~ (' · ' ~ p ~ '%' if p is not none and p < 100 else '') }}"
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: cover
+                entity: cover.living_room_blinds
+                name: Living room
+                icon_open: lucide:blinds
+                icon_close: lucide:blinds
+                icon_up: lucide:arrow-up
+                icon_down: lucide:arrow-down
+                state_content: "{% set p = state_attr(entity,'current_position') %}{{ 'Closed' if is_state(entity,'closed') else 'Open' ~ (' · ' ~ p ~ '%' if p is not none and p < 100 else '') }}"
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: cover
+                entity: cover.office_blinds
+                name: Office
+                icon_open: lucide:blinds
+                icon_close: lucide:blinds
+                icon_up: lucide:arrow-up
+                icon_down: lucide:arrow-down
+                state_content: "{% set p = state_attr(entity,'current_position') %}{{ 'Closed' if is_state(entity,'closed') else 'Open' ~ (' · ' ~ p ~ '%' if p is not none and p < 100 else '') }}"
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: cover
+                entity: cover.bedroom_blinds
+                name: Bedroom
+                icon_open: lucide:blinds
+                icon_close: lucide:blinds
+                icon_up: lucide:arrow-up
+                icon_down: lucide:arrow-down
+                state_content: "{% set p = state_attr(entity,'current_position') %}{{ 'Closed' if is_state(entity,'closed') else 'Open' ~ (' · ' ~ p ~ '%' if p is not none and p < 100 else '') }}"
+                grid_options:
+                  columns: full
+                  rows: 1
+          - type: custom:bubble-card
+            card_type: pop-up
+            hash: "#media"
+            name: Media
+            icon: lucide:music
+            popup_mode: adaptive-dialog
+            width_desktop: 560px
+            bg_opacity: '100'
+            with_bottom_offset: true
+            cards:
+              - type: custom:bubble-card
+                card_type: separator
+                name: Music
+                icon: lucide:music
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: media-player
+                entity: media_player.living_room_speaker
+                name: Living room
+                icon: lucide:music
+                force_icon: true
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: separator
+                name: TV
+                icon: lucide:tv
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: media-player
+                entity: media_player.tv
+                name: TV
+                icon: lucide:tv
+                force_icon: true
+                grid_options:
+                  columns: full
+                  rows: 1
+          - type: custom:bubble-card
+            card_type: pop-up
+            hash: "#energy"
+            name: Energy
+            icon: lucide:zap
+            popup_mode: adaptive-dialog
+            width_desktop: 560px
+            bg_opacity: '100'
+            with_bottom_offset: true
+            cards:
+              - type: custom:bubble-card
+                card_type: button
+                button_type: state
+                entity: sensor.power_now
+                name: Using now
+                icon: lucide:zap
+                state_content:
+                  - state
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: button
+                button_type: state
+                entity: sensor.energy_today
+                name: Electricity today
+                icon: lucide:plug-zap
+                state_content:
+                  - state
+                grid_options:
+                  columns: 6
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: button
+                button_type: state
+                entity: sensor.gas_today
+                name: Gas today
+                icon: lucide:flame
+                state_content:
+                  - state
+                grid_options:
+                  columns: 6
+                  rows: 1
+              - type: custom:bubble-card
+                card_type: separator
+                name: Last 24 hours
+                icon: lucide:chart-line
+                grid_options:
+                  columns: full
+                  rows: 1
+              - type: history-graph
+                hours_to_show: 24
+                entities:
+                  - entity: sensor.power_now
+                    name: Power
+                grid_options:
+                  columns: full
+          - type: custom:bubble-card
+            card_type: sub-buttons
+            footer_mode: true
+            rows: 1.22
+            footer_width: 570
+            sub_button:
+              main: []
+              bottom:
+                - buttons_layout: inline
+                  group:
+                    - name: Lights
+                      icon: lucide:lightbulb
+                      show_name: true
+                      content_layout: icon-top
+                      custom_height: 52
+                      tap_action:
+                        action: navigate
+                        navigation_path: "#lights"
+                    - name: Climate
+                      icon: lucide:thermometer
+                      show_name: true
+                      content_layout: icon-top
+                      custom_height: 52
+                      tap_action:
+                        action: navigate
+                        navigation_path: "#climate"
+                    - name: Media
+                      icon: lucide:music
+                      show_name: true
+                      content_layout: icon-top
+                      custom_height: 52
+                      tap_action:
+                        action: navigate
+                        navigation_path: "#media"
+                    - name: Energy
+                      icon: lucide:zap
+                      show_name: true
+                      content_layout: icon-top
+                      custom_height: 52
+                      tap_action:
+                        action: navigate
+                        navigation_path: "#energy"

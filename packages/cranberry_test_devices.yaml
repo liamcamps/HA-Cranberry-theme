@@ -1,0 +1,497 @@
+# Stand-in devices, so the dashboard works before you own anything.
+# Remove this file once your real devices have taken over.
+input_boolean:
+  back_door_open:
+    name: 'Test: back door open'
+    icon: mdi:door-open
+  water_leak:
+    name: 'Test: water leak'
+    icon: mdi:water-alert
+  washing_done:
+    name: Washing
+    icon: mdi:washing-machine
+  speaker_playing:
+    name: 'Test: speaker playing'
+  tv_on:
+    name: 'Test: TV on'
+template:
+  - light:
+      - name: Living room ceiling light
+        default_entity_id: light.living_room_ceiling
+        unique_id: cranberry_living_room_ceiling
+        turn_on: []
+        turn_off: []
+        set_level: []
+      - name: Living room floor lamp
+        default_entity_id: light.living_room_floor_lamp
+        unique_id: cranberry_living_room_floor_lamp
+        turn_on: []
+        turn_off: []
+        set_level: []
+      - name: Kitchen ceiling light
+        default_entity_id: light.kitchen_ceiling
+        unique_id: cranberry_kitchen_ceiling
+        turn_on: []
+        turn_off: []
+        set_level: []
+      - name: Kitchen worktop light
+        default_entity_id: light.kitchen_worktop
+        unique_id: cranberry_kitchen_worktop
+        turn_on: []
+        turn_off: []
+        set_level: []
+      - name: Dining room ceiling light
+        default_entity_id: light.dining_room_ceiling
+        unique_id: cranberry_dining_room_ceiling
+        turn_on: []
+        turn_off: []
+        set_level: []
+      - name: Office ceiling light
+        default_entity_id: light.office_ceiling
+        unique_id: cranberry_office_ceiling
+        turn_on: []
+        turn_off: []
+        set_level: []
+      - name: Office desk lamp
+        default_entity_id: light.office_desk_lamp
+        unique_id: cranberry_office_desk_lamp
+        turn_on: []
+        turn_off: []
+        set_level: []
+      - name: Bedroom ceiling light
+        default_entity_id: light.bedroom_ceiling
+        unique_id: cranberry_bedroom_ceiling
+        turn_on: []
+        turn_off: []
+        set_level: []
+      - name: Bedroom bedside lamp
+        default_entity_id: light.bedroom_bedside_lamp
+        unique_id: cranberry_bedroom_bedside_lamp
+        turn_on: []
+        turn_off: []
+        set_level: []
+      - name: Bathroom ceiling light
+        default_entity_id: light.bathroom_ceiling
+        unique_id: cranberry_bathroom_ceiling
+        turn_on: []
+        turn_off: []
+        set_level: []
+      - name: Bathroom mirror light
+        default_entity_id: light.bathroom_mirror
+        unique_id: cranberry_bathroom_mirror
+        turn_on: []
+        turn_off: []
+        set_level: []
+      - name: Storage ceiling light
+        default_entity_id: light.storage_ceiling
+        unique_id: cranberry_storage_ceiling
+        turn_on: []
+        turn_off: []
+        set_level: []
+      - name: Attic ceiling light
+        default_entity_id: light.attic_ceiling
+        unique_id: cranberry_attic_ceiling
+        turn_on: []
+        turn_off: []
+        set_level: []
+  - cover:
+      - name: Living room blinds
+        default_entity_id: cover.living_room_blinds
+        unique_id: cranberry_living_room_blinds
+        open_cover: []
+        close_cover: []
+        stop_cover: []
+        set_cover_position: []
+      - name: Office blinds
+        default_entity_id: cover.office_blinds
+        unique_id: cranberry_office_blinds
+        open_cover: []
+        close_cover: []
+        stop_cover: []
+        set_cover_position: []
+      - name: Bedroom blinds
+        default_entity_id: cover.bedroom_blinds
+        unique_id: cranberry_bedroom_blinds
+        open_cover: []
+        close_cover: []
+        stop_cover: []
+        set_cover_position: []
+  - switch:
+      - name: Coffee machine
+        default_entity_id: switch.coffee_machine
+        unique_id: cranberry_coffee_machine
+        turn_on: []
+        turn_off: []
+      - name: Computer
+        default_entity_id: switch.computer
+        unique_id: cranberry_computer
+        turn_on: []
+        turn_off: []
+      - name: Living room heater
+        default_entity_id: switch.living_room_heater
+        unique_id: cranberry_living_room_heater
+        turn_on: []
+        turn_off: []
+      - name: Kitchen heater
+        default_entity_id: switch.kitchen_heater
+        unique_id: cranberry_kitchen_heater
+        turn_on: []
+        turn_off: []
+      - name: Dining room heater
+        default_entity_id: switch.dining_room_heater
+        unique_id: cranberry_dining_room_heater
+        turn_on: []
+        turn_off: []
+      - name: Office heater
+        default_entity_id: switch.office_heater
+        unique_id: cranberry_office_heater
+        turn_on: []
+        turn_off: []
+      - name: Bedroom heater
+        default_entity_id: switch.bedroom_heater
+        unique_id: cranberry_bedroom_heater
+        turn_on: []
+        turn_off: []
+      - name: Bathroom heater
+        default_entity_id: switch.bathroom_heater
+        unique_id: cranberry_bathroom_heater
+        turn_on: []
+        turn_off: []
+      - name: Attic heater
+        default_entity_id: switch.attic_heater
+        unique_id: cranberry_attic_heater
+        turn_on: []
+        turn_off: []
+  - binary_sensor:
+      - name: Back door
+        default_entity_id: binary_sensor.back_door
+        unique_id: cranberry_back_door
+        device_class: door
+        state: "{{ is_state('input_boolean.back_door_open','on') }}"
+      - name: Water leak
+        default_entity_id: binary_sensor.water_leak
+        unique_id: cranberry_water_leak
+        device_class: moisture
+        state: "{{ is_state('input_boolean.water_leak','on') }}"
+  - sensor:
+      - name: Living room temperature
+        default_entity_id: sensor.living_room_temperature
+        unique_id: cranberry_living_room_temperature
+        device_class: temperature
+        unit_of_measurement: °C
+        state: '21.0'
+      - name: Kitchen temperature
+        default_entity_id: sensor.kitchen_temperature
+        unique_id: cranberry_kitchen_temperature
+        device_class: temperature
+        unit_of_measurement: °C
+        state: '20.5'
+      - name: Dining room temperature
+        default_entity_id: sensor.dining_room_temperature
+        unique_id: cranberry_dining_room_temperature
+        device_class: temperature
+        unit_of_measurement: °C
+        state: '20.5'
+      - name: Office temperature
+        default_entity_id: sensor.office_temperature
+        unique_id: cranberry_office_temperature
+        device_class: temperature
+        unit_of_measurement: °C
+        state: '19.0'
+      - name: Bedroom temperature
+        default_entity_id: sensor.bedroom_temperature
+        unique_id: cranberry_bedroom_temperature
+        device_class: temperature
+        unit_of_measurement: °C
+        state: '17.5'
+      - name: Bathroom temperature
+        default_entity_id: sensor.bathroom_temperature
+        unique_id: cranberry_bathroom_temperature
+        device_class: temperature
+        unit_of_measurement: °C
+        state: '21.5'
+      - name: Attic temperature
+        default_entity_id: sensor.attic_temperature
+        unique_id: cranberry_attic_temperature
+        device_class: temperature
+        unit_of_measurement: °C
+        state: '16.0'
+      - name: Bathroom humidity
+        default_entity_id: sensor.bathroom_humidity
+        unique_id: cranberry_bathroom_humidity
+        device_class: humidity
+        unit_of_measurement: '%'
+        state: '58'
+      - name: Power now
+        default_entity_id: sensor.power_now
+        unique_id: cranberry_power_now
+        device_class: power
+        state_class: measurement
+        unit_of_measurement: W
+        state: "{{ 220 + expand('light.all_lights') | selectattr('state','eq','on') | list | count * 50 }}"
+      - name: Energy today
+        default_entity_id: sensor.energy_today
+        unique_id: cranberry_energy_today
+        device_class: energy
+        unit_of_measurement: kWh
+        state: '6.2'
+      - name: Gas today
+        default_entity_id: sensor.gas_today
+        unique_id: cranberry_gas_today
+        device_class: gas
+        unit_of_measurement: m³
+        state: '2.1'
+light:
+  - platform: group
+    name: Living room
+    unique_id: cranberry_group_living_room
+    entities:
+      - light.living_room_ceiling
+      - light.living_room_floor_lamp
+  - platform: group
+    name: Kitchen
+    unique_id: cranberry_group_kitchen
+    entities:
+      - light.kitchen_ceiling
+      - light.kitchen_worktop
+  - platform: group
+    name: Dining room
+    unique_id: cranberry_group_dining_room
+    entities:
+      - light.dining_room_ceiling
+  - platform: group
+    name: Office
+    unique_id: cranberry_group_office
+    entities:
+      - light.office_ceiling
+      - light.office_desk_lamp
+  - platform: group
+    name: Bedroom
+    unique_id: cranberry_group_bedroom
+    entities:
+      - light.bedroom_ceiling
+      - light.bedroom_bedside_lamp
+  - platform: group
+    name: Bathroom
+    unique_id: cranberry_group_bathroom
+    entities:
+      - light.bathroom_ceiling
+      - light.bathroom_mirror
+  - platform: group
+    name: Storage
+    unique_id: cranberry_group_storage
+    entities:
+      - light.storage_ceiling
+  - platform: group
+    name: Attic
+    unique_id: cranberry_group_attic
+    entities:
+      - light.attic_ceiling
+  - platform: group
+    name: All lights
+    unique_id: cranberry_all_lights
+    entities:
+      - light.living_room_ceiling
+      - light.living_room_floor_lamp
+      - light.kitchen_ceiling
+      - light.kitchen_worktop
+      - light.dining_room_ceiling
+      - light.office_ceiling
+      - light.office_desk_lamp
+      - light.bedroom_ceiling
+      - light.bedroom_bedside_lamp
+      - light.bathroom_ceiling
+      - light.bathroom_mirror
+      - light.storage_ceiling
+      - light.attic_ceiling
+cover:
+  - platform: group
+    name: All blinds
+    unique_id: cranberry_all_blinds
+    entities:
+      - cover.living_room_blinds
+      - cover.office_blinds
+      - cover.bedroom_blinds
+climate:
+  - platform: generic_thermostat
+    name: Living room
+    unique_id: cranberry_climate_living_room
+    heater: switch.living_room_heater
+    target_sensor: sensor.living_room_temperature
+    min_temp: 5
+    max_temp: 28
+    target_temp: 21.5
+    target_temp_step: 0.5
+    initial_hvac_mode: heat
+  - platform: generic_thermostat
+    name: Kitchen
+    unique_id: cranberry_climate_kitchen
+    heater: switch.kitchen_heater
+    target_sensor: sensor.kitchen_temperature
+    min_temp: 5
+    max_temp: 28
+    target_temp: 20.5
+    target_temp_step: 0.5
+    initial_hvac_mode: heat
+  - platform: generic_thermostat
+    name: Dining room
+    unique_id: cranberry_climate_dining_room
+    heater: switch.dining_room_heater
+    target_sensor: sensor.dining_room_temperature
+    min_temp: 5
+    max_temp: 28
+    target_temp: 20
+    target_temp_step: 0.5
+    initial_hvac_mode: heat
+  - platform: generic_thermostat
+    name: Office
+    unique_id: cranberry_climate_office
+    heater: switch.office_heater
+    target_sensor: sensor.office_temperature
+    min_temp: 5
+    max_temp: 28
+    target_temp: 19
+    target_temp_step: 0.5
+    initial_hvac_mode: heat
+  - platform: generic_thermostat
+    name: Bedroom
+    unique_id: cranberry_climate_bedroom
+    heater: switch.bedroom_heater
+    target_sensor: sensor.bedroom_temperature
+    min_temp: 5
+    max_temp: 28
+    target_temp: 17
+    target_temp_step: 0.5
+    initial_hvac_mode: heat
+  - platform: generic_thermostat
+    name: Bathroom
+    unique_id: cranberry_climate_bathroom
+    heater: switch.bathroom_heater
+    target_sensor: sensor.bathroom_temperature
+    min_temp: 5
+    max_temp: 28
+    target_temp: 22
+    target_temp_step: 0.5
+    initial_hvac_mode: heat
+  - platform: generic_thermostat
+    name: Attic
+    unique_id: cranberry_climate_attic
+    heater: switch.attic_heater
+    target_sensor: sensor.attic_temperature
+    min_temp: 5
+    max_temp: 28
+    target_temp: 15
+    target_temp_step: 0.5
+    initial_hvac_mode: heat
+media_player:
+  - platform: universal
+    name: Living room speaker
+    unique_id: cranberry_living_room_speaker
+    children: []
+    state_template: "{{ 'playing' if is_state('input_boolean.speaker_playing','on') else 'paused' }}"
+    commands:
+      turn_on:
+        action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.speaker_playing
+      turn_off:
+        action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.speaker_playing
+      media_play:
+        action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.speaker_playing
+      media_pause:
+        action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.speaker_playing
+      media_play_pause:
+        action: input_boolean.toggle
+        target:
+          entity_id: input_boolean.speaker_playing
+  - platform: universal
+    name: TV
+    unique_id: cranberry_tv
+    children: []
+    state_template: "{{ 'playing' if is_state('input_boolean.tv_on','on') else 'off' }}"
+    commands:
+      turn_on:
+        action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.tv_on
+      turn_off:
+        action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.tv_on
+      media_play:
+        action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.tv_on
+      media_pause:
+        action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.tv_on
+      media_play_pause:
+        action: input_boolean.toggle
+        target:
+          entity_id: input_boolean.tv_on
+scene:
+  - name: Movie
+    entities:
+      light.living_room_ceiling:
+        state: 'off'
+      light.living_room_floor_lamp:
+        state: 'on'
+        brightness: 64
+  - name: Morning
+    entities:
+      light.kitchen_ceiling:
+        state: 'on'
+        brightness: 255
+      light.kitchen_worktop:
+        state: 'on'
+        brightness: 200
+  - name: Night
+    entities:
+      light.living_room_ceiling:
+        state: 'off'
+      light.living_room_floor_lamp:
+        state: 'off'
+      light.kitchen_ceiling:
+        state: 'off'
+      light.kitchen_worktop:
+        state: 'off'
+      light.dining_room_ceiling:
+        state: 'off'
+      light.office_ceiling:
+        state: 'off'
+      light.office_desk_lamp:
+        state: 'off'
+      light.bedroom_ceiling:
+        state: 'off'
+      light.bedroom_bedside_lamp:
+        state: 'off'
+      light.bathroom_ceiling:
+        state: 'off'
+      light.bathroom_mirror:
+        state: 'off'
+      light.storage_ceiling:
+        state: 'off'
+      light.attic_ceiling:
+        state: 'off'
+  - name: Living room bright
+    entities:
+      light.living_room_ceiling:
+        state: 'on'
+        brightness: 255
+      light.living_room_floor_lamp:
+        state: 'on'
+        brightness: 255
+  - name: Living room relax
+    entities:
+      light.living_room_ceiling:
+        state: 'off'
+      light.living_room_floor_lamp:
+        state: 'on'
+        brightness: 90

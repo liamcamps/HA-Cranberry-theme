@@ -58,6 +58,7 @@ cranberry:
     .is-on .bubble-play-pause-button {
       background-color: var(--cranberry-accent) !important;
       color: var(--cranberry-on-accent) !important;
+      --icon-primary-color: var(--cranberry-on-accent);
     }
     ${this.config.card_type === 'button' && this.config.button_type === 'state' ? `
       .is-on .bubble-main-icon { color: var(--primary-text-color) !important; }
@@ -65,3 +66,22 @@ cranberry:
     ${this.config.card_type === 'separator' ? `
       .bubble-container { box-shadow: none !important; }
     ` : ''}
+    /* The header of a pop-up looks like the card that opened it */
+    ${(() => {
+      const c = this.config;
+      const on = hass.states[c.entity]?.state === 'on' && (c.button_type || 'switch') === 'switch';
+      if (c.card_type !== 'pop-up' || !on) return '';
+      return `
+        .bubble-header .bubble-background {
+          background-color: var(--cranberry-accent) !important;
+          opacity: 1 !important;
+        }
+        .bubble-header .bubble-name-container { color: var(--cranberry-on-accent) !important; }
+        .bubble-header .bubble-icon-container { background-color: var(--cranberry-on-accent) !important; }
+        .bubble-header .bubble-main-icon { color: var(--cranberry-accent) !important; opacity: 1 !important; }
+        .bubble-header .bubble-sub-button {
+          background-color: rgba(245, 241, 232, 0.16) !important;
+          color: var(--cranberry-on-accent) !important;
+        }
+      `;
+    })()}
