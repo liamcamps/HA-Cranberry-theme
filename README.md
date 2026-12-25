@@ -23,24 +23,15 @@ You need HACS and Bubble Card first.
 
 4. Open your profile (your name at the bottom left), choose **Cranberry** as the theme and set the mode to **Auto**.
 
-### 2. The Bubble Card module
+### 2. The hero card and Bubble Card styling
 
-This gives active cards light text and the right icon colours. Without it, the text on a cranberry card is too dark in light mode.
-
-1. Install [Bubble Card Tools](https://github.com/Clooos/Bubble-Card-Tools), which stores modules.
-2. Edit any Bubble Card, open **Modules** and import the contents of `bubble-modules/cranberry.yaml`.
-3. Turn on **All cards** for the Cranberry module.
-4. Import `bubble-modules/cranberry-tile.yaml` the same way, but leave **All cards** off for this one. It makes the square tiles beside the hero.
+Install [HA-Cranberry-cards](https://github.com/liamcamps/HA-Cranberry-cards) in HACS, with type **Dashboard**. It contains the hero card, and it loads the styling for Bubble Card automatically.
 
 ### 3. Lucide icons
 
 Add `https://github.com/karlis-vagalis/hass-lucide-icons` in HACS as an **Integration**. Icons are then written as `lucide:sofa`.
 
-### 4. The hero card
-
-Install [HA-Cranberry-cards](https://github.com/liamcamps/HA-Cranberry-cards) in HACS, with type **Dashboard**.
-
-### 5. Test devices (optional)
+### 4. Test devices (optional)
 
 These let you try the dashboard before you own any devices.
 
@@ -57,7 +48,7 @@ These let you try the dashboard before you own any devices.
 
 Turn on **Washing** or **Test: water leak** to see the hero change. **Test: back door open** appears after 5 minutes, because the hero waits that long for doors.
 
-### 6. The dashboard
+### 5. The dashboard
 
 1. Go to **Settings > Dashboards** and add a new, empty dashboard.
 2. Open it, choose **Edit dashboard**, then **Raw configuration editor** in the menu.
@@ -80,7 +71,7 @@ These always need your own choice:
 - `packages/cranberry_test_devices.yaml`: the test devices
 
 - `themes/cranberry.yaml`: the theme
-- `bubble-modules/`: the two Bubble Card modules
+- `bubble-modules/`: the Bubble Card styling as separate files. HA-Cranberry-cards loads it for you, so you only need these if that ever stops working. In that case, install [Bubble Card Tools](https://github.com/Clooos/Bubble-Card-Tools), import both files in the **Modules** section of any Bubble Card, and turn on **All cards** for `cranberry.yaml` only.
 - `design/project/`: the source of every design screen. The chosen design is the "Final design" page in `canvas.json`.
 
 ## Colours
